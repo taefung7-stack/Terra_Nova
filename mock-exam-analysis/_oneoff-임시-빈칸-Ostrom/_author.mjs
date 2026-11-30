@@ -38,17 +38,16 @@ const choices = [
   ['request proper distribution based on their merits', '자신의 공로에 따른 적절한 분배를 요청할', '공로에 따른 **분배**는 언급되지 않는다. 초점은 자원을 어떻게 나누느냐가 아니라 **누가 규칙을 정하느냐**에 있다.'],
 ];
 
+/* 삽화가 있으면 1쪽에 23개까지만 들어간다. 넘치면 빌더가 아래 단어부터 경고 없이 뺀다. */
 const vocab = [
-  'factor|명|요인, 요소|element|—',
   'critical|형|매우 중요한, 결정적인|crucial, vital|trivial',
-  'bring about|숙|~을 이끌어 내다, 초래하다|cause, produce|prevent',
+  'bring about|숙|~을 이끌어 내다|cause, produce|prevent',
   'stable|형|안정적인|steady, secure|unstable',
   'institutional|형|제도적인, 기관의|organizational|—',
   'commons|명|공유지, 공유 자원|shared resources|private property',
   'point out|숙|~을 지적하다|indicate, note|overlook',
   'affect|동|영향을 미치다|influence|—',
   'care|명|관리, 돌봄|maintenance|neglect',
-  'right|명|권리|entitlement|obligation',
   'participate in|숙|~에 참여하다|take part in|withdraw from',
   'monitor|동|감시하다, 관찰하다|observe, supervise|ignore',
   'mandate|명|(위임받은) 권한, 위임|authorization|prohibition',
@@ -57,8 +56,8 @@ const vocab = [
   'prospect|명|전망, 가망|outlook, chance|—',
   'centrally|부|중앙에서|—|locally',
   'state power|명|국가 권력|government authority|—',
-  'in comparison with|숙|~와 비교하여|compared with|—',
-  'assume|동|(책임·역할을) 맡다, 지다|take on, undertake|avoid',
+  'actor|명|행위자, 주체|agent, participant|—',
+  'assume|동|(책임을) 지다, 맡다|take on, undertake|avoid',
   'emphasize|동|강조하다|stress, highlight|downplay',
   'forum|명|토론의 장, 공론장|place for discussion|—',
   'devise|동|고안하다, 만들다|design, formulate|—',
@@ -147,6 +146,10 @@ const cards = [
   },
 ];
 
+/* 삽화 — 이용자들이 공유 목초지에 모여 스스로 규칙을 정하는 장면(빈칸 정답 = 규칙 변경 결정에 참여).
+ * 부정은 --no 파라미터로만, 지시부 800자 이하, 사람은 원경·뒷모습만. */
+const PROMPT = 'A small circle of village herders seated on simple wooden benches in the middle of a lush shared green pasture, holding an open-air meeting together, seen from a distance and mostly from behind, sheep grazing peacefully around them, a clear stream and a few cottages beyond the meadow, calm mood of neighbors caring for common land together, fresh green, sky blue and warm cream palette, cinematic editorial illustration blended with painterly 3D rendering, bright vivid high-key daylight, cheerful airy mood, crisp clean composition, wide banner composition with the circle centered --ar 16:5 --v 8.1 --no text, letters, words, numbers, logos, labels, signs, flags, watermark, signature, close-up faces, distorted faces, deformed hands, extra fingers, fences, dark mood, gloom, fog, night, muted colors';
+
 /* ── 생성 ── */
 const fmt = (s) => s.replace(/\{([^{}]+)\}/g, '<span style="font-family:Inter">$1</span>')
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
@@ -166,6 +169,7 @@ vocab.forEach(v => {
   const w = v.split('|')[0].toLowerCase().split(' ')[0];
   if (!body.includes(w.replace(/e$/, ''))) errs.push(`어휘 본문 미등장: ${v}`);
 });
+if (vocab.length > 23) errs.push(`어휘 ${vocab.length}개 — 1쪽에 23개까지만 들어간다`);
 if (errs.length) { console.error('❌ ' + errs.join('\n❌ ')); process.exit(1); }
 
 const data = {
@@ -180,6 +184,7 @@ const data = {
   summary_ko: 'Elinor Ostrom은 공유지 문제를 안정적인 제도로 해결하는 데 꼭 필요한 조건들을 알아냈어요. 자원 이용 규칙의 영향을 받는 사람들은 그 규칙을 바꾸는 결정에 참여할 수 있어야 하고, 감시하는 사람도 이용자이거나 이용자들에게 권한을 위임받아야 해요. 이는 국가가 주도하는 방식보다 이용자가 직접 책임지는 지역적 해결책의 전망이 더 좋다는 것을 보여 줘요. 또한 민주적인 의사 결정이 중요하며, 정치 기관은 이용자가 스스로 규정을 만들고 지키게 해야 해요.',
   main_idea_en: 'The problem of the commons is better solved when users take part in making and enforcing their own rules than when solutions are directed by the state.',
   title_en: 'Let Users Make the Rules: Ostrom on Managing the Commons',
+  illustration: { file: 'assets/illust-1.png', prompt: PROMPT },
   passage, passage_ko,
   choices: choices.map(([en, ko, comment], i) => ({ no: i + 1, en, ko, comment: fmt(comment), correct: i === 0 })),
   vocab: vocab.map(v => { const [word, pos, meaning, syn, ant] = v.split('|'); return { word, pos, meaning, syn, ant, deriv: '—' }; }),
