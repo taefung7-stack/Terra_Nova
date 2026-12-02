@@ -106,7 +106,10 @@ for (const f of files) {
      (정식 L5/L6처럼 여러 챕터면 각 PASSAGE가 그 챕터 분량만 보여줘 안 겹치지만,
       1챕터짜리 More Reading은 두 페이지가 완전히 동일해진다 — 2026-09-21 발견) */
   const before = sections.length;
-  sections = sections.filter(sec => !/본문\s*전문\s*\(문장별\s*해석\)/.test(sec));
+  /* ★ 2026-12-02: 이 제거는 1챕터 지문에서만. MR8 처럼 본문이 길어 PASSAGE 가 두 장으로 넘어가면 첫 장만 빠지고
+     "(이어서)" 장이 남아 앞 문장 없이 중간부터 시작하는 페이지가 생긴다(MR8 24번 실측) → MR8 은 2챕터로 나눠 해결.
+     여러 챕터면 각 PASSAGE 가 그 챕터 분량만 보여 주므로 지우지 않는다. */
+  if (SOURCE.length === 1) sections = sections.filter(sec => !/본문\s*전문\s*\(문장별\s*해석\)/.test(sec));
   if (sections.length < before) {
     console.log(`   ↔ ${lessonId}: PASSAGE 본문전문 중복 페이지 ${before - sections.length}개 제외`);
   }
@@ -142,7 +145,13 @@ for (const ch of SOURCE) {
       </div>`);
   });
 }
-const tocRows = fullLines.join('\n');
+/* 챕터가 여럿이면 앞쪽 본문 전문도 챕터별로 한 장씩 나눈다(2026-12-02 — MR8 35문장을 한 장에 넣으면 배율 0.71 로 너무 작다).
+   번호는 지문 전체에서 1부터 이어 센다. */
+const ftChunks = [];
+{
+  let k = 0;
+  for (const ch of SOURCE) { ftChunks.push(fullLines.slice(k, k + ch.sentences.length)); k += ch.sentences.length; }
+}
 
 const cover = `<section class="page cover-page">
   <div class="cover-wrap">
@@ -153,14 +162,14 @@ const cover = `<section class="page cover-page">
   </div>
 </section>
 
-<section class="page toc-page-sec">
+${ftChunks.map((rows, i) => `<section class="page toc-page-sec">
   <div class="page-body">
-    <div class="section-bar alt">FULL TEXT · 본문 전문<span class="bar-sub">원문 ${SENTENCE_TOTAL}문장</span></div>
+    <div class="section-bar alt">FULL TEXT · 본문 전문<span class="bar-sub">원문 ${SENTENCE_TOTAL}문장${ftChunks.length > 1 ? ` · ${i + 1}/${ftChunks.length}` : ''}</span></div>
     <div class="fulltext fulltext-all">
-${tocRows}
+${rows.join('\n')}
     </div>
   </div>
-</section>`;
+</section>`).join('\n\n')}`;
 
 const extraCss = `
   @page { size: A4; margin: 0; }
@@ -211,7 +220,7 @@ ${allPages}
 
 const combinedHtmlPath = path.join(DIST, 'combined.html');
 await fs.writeFile(combinedHtmlPath, combinedHtml, 'utf8');
-console.log(`\n📄 combined.html — 표지1 + 본문전문1 + 본문 ${pageNo}p (총 ${pageNo + 2}p)`);
+console.log(`\n📄 combined.html — 표지1 + 본문전문${ftChunks.length} + 본문 ${pageNo}p (총 ${pageNo + 1 + ftChunks.length}p)`);
 
 // ── 3) PDF 렌더 ────────────────────────────────────────────────
 const puppeteer = (await import('puppeteer')).default;
@@ -219,33 +228,24 @@ const browser = await puppeteer.launch({ headless: 'new' });
 const page = await browser.newPage();
 await page.goto(pathToFileURL(combinedHtmlPath).href, { waitUntil: 'networkidle0' });
 
-const fitScale = await page.evaluate(() => {
-  const list = document.querySelector('.fulltext-all');
-  if (!list) return null;
+const fitScales = await page.evaluate(() => [...document.querySelectorAll('.fulltext-all')].map((list) => {
   const body = list.closest('.page-body');
-  const fits = (v) => {
-    list.style.setProperty('--ft', String(v));
-    void body.offsetHeight;
-    return body.scrollHeight <= body.clientHeight;
-  };
+  const fits = (v) => { list.style.setProperty('--ft', String(v)); void body.offsetHeight; return body.scrollHeight <= body.clientHeight; };
   let lo = 0.6, hi = 2.0;
   if (!fits(lo)) { list.style.setProperty('--ft', String(lo)); return lo; }
-  for (let i = 0; i < 22; i++) {
-    const mid = (lo + hi) / 2;
-    if (fits(mid)) lo = mid; else hi = mid;
-  }
+  for (let i = 0; i < 22; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
   const v = Math.floor(lo * 1000) / 1000;
   list.style.setProperty('--ft', String(v));
   return v;
-});
-
-if (fitScale != null) {
-  const m = await page.evaluate(() => {
-    const b = document.querySelector('.fulltext-all').closest('.page-body');
-    return { used: b.scrollHeight, avail: b.clientHeight };
-  });
-  console.log(`   ↔ 본문 전문 자동 맞춤: 배율 ${fitScale}  (${m.used}/${m.avail}px, ${(m.used / m.avail * 100).toFixed(1)}% 사용)`);
-  const fixed = combinedHtml.replace('.fulltext-all {\n    --ft: 1;', `.fulltext-all {\n    --ft: ${fitScale};`);
+}));
+const ftUsed = await page.evaluate(() => [...document.querySelectorAll('.fulltext-all')].map((l) => {
+  const b = l.closest('.page-body'); return { used: b.scrollHeight, avail: b.clientHeight };
+}));
+fitScales.forEach((v, i) => console.log(`   ↔ 본문 전문 ${i + 1}/${fitScales.length} 자동 맞춤: 배율 ${v}  (${ftUsed[i].used}/${ftUsed[i].avail}px)`));
+if (ftUsed.some(m => m.used > m.avail)) { console.error('✗ 본문 전문이 넘친다 — 중단'); await browser.close(); process.exit(1); }
+{
+  let k = 0;
+  const fixed = combinedHtml.replace(/<div class="fulltext fulltext-all">/g, () => `<div class="fulltext fulltext-all" style="--ft:${fitScales[k++]}">`);
   await fs.writeFile(combinedHtmlPath, fixed, 'utf8');
 }
 

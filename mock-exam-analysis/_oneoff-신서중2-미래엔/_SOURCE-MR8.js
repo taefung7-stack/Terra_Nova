@@ -13,14 +13,17 @@
  * ★ 대화문 규칙(L8 과 같음): 화자 표시는 그 말차례의 첫 문장 앞에만.
  *   가격 비교표(App A/B/C)는 본문 문장이 아니다 — 분석 카드 note·flow 에서 설명.
  *
- * 원문 35문장을 1개 챕터로 묶는다.
+ * 원문 35문장을 2개 챕터로 나눈다(2026-12-02 사용자 요청 — 한 EXERCISE 에 35문장은 너무 많다).
+ *   Ch1  1~18  상황과 비교 — 무료 배달 앱, 지윤의 반론, 앱 C 의 큰 할인
+ *   Ch2 19~35  쿠폰의 함정과 결론 — 지윤의 "Wait a minute." 부터(말차례가 새로 시작되는 자연스러운 경계)
+ *   문장 자체는 그대로다 — 챕터 경계만 추가.
  * =================================================================== */
 
 export const SOURCE = [
   {
     no: 1,
     title: 'The Hidden Cost of Free Delivery',
-    subtitle: '무료 배달의 숨은 비용 — More Reading',
+    subtitle: '무료 배달 앱과 가격 비교 — More Reading',
     sentences: [
       "It is Friday evening.",
       "Minho and his three friends are at Minho’s house.",
@@ -40,6 +43,13 @@ export const SOURCE = [
       "Alex: Wow!",
       "App C has the biggest discount!",
       "We can save 5,000 won!",
+    ],
+  },
+  {
+    no: 2,
+    title: 'The Coupon Trap',
+    subtitle: '쿠폰의 함정과 결론 — More Reading',
+    sentences: [
       "Jiyun: Wait a minute.",
       "Look at the small letters under the coupon.",
       "It can only be used for orders over 30,000 won.",
