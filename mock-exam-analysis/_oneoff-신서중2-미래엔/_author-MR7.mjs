@@ -162,7 +162,7 @@ const chapters = [
         ],
       },
     ],
-    prompt: `Photorealistic nature photograph, wide banner composition. A vast sunny desert landscape: on the left a single camel with one large hump standing on soft golden sand dunes, in the center a tall green saguaro cactus with thick upward-reaching arms covered in fine spines, small dry desert shrubs and pebbles scattered on the sandy ground, distant hazy mountains on the horizon. ${LIGHT}, warm sand beige, cactus green and pale blue sky. ${NO}, buildings, road, car, snow, ice, ocean --ar 16:5 --v 8.1 --style raw`,
+    prompt: `Photorealistic nature photograph, wide banner composition. A vast bright desert landscape: on the left a single camel with one large hump standing on soft golden sand dunes, in the center a tall green saguaro cactus with thick upward-reaching arms covered in fine spines, small dry desert shrubs and pebbles scattered on the sandy ground, distant hazy mountains on the horizon. ${LIGHT}, warm sand beige, cactus green and pale blue sky. ${NO}, buildings, road, car, snow, ice, ocean --ar 16:5 --v 8.1 --style raw`,
   },
 ];
 
