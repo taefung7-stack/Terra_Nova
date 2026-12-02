@@ -784,3 +784,8 @@ node builder/goodnotes-safe.mjs "$D/dist/TS/신목고2-2기말_세계문화_Beau
 삽화 소재(실사·사람/글자 배제·`--ar 16:5 --v 8.1 --style raw`): 1 빈 철골·유리 아치 승강장 · 2 화강암 역사와 시계탑 ·
 3 범선·풍경 아줄레주 타일 벽 · 4 흰·녹색 돔 역사와 옛 증기 기관차 · 5 사암 고딕 역사와 사자·호랑이 석조 · 6 청록 별자리 천장 ·
 7 기차 창가 좌석 너머 언덕과 강. 생성 후 `dist/TS/assets/illust-{N}.jpg`(2200px 폭 JPEG)로 넣고 pdf → combine → 평탄화.
+
+## TS 삽화 — 2026-12-02 반영 완료
+원본 7장(3952×1232, `dist/TS/{N}.png`, 로컬 보관·gitignore)을 2200px 폭 JPEG `dist/TS/assets/illust-{N}.jpg` 로 줄여 넣고 pdf → combine → 평탄화.
+합본 INTRO 면 3·8·13·18·24·29·34쪽에 이미지, placeholder 0, overflow 0, `_xcheck-TS --pdf` 오류 0. 콘택트시트로 지문 대응·깨진 글자 없음 확인.
+합본 약 2.7MB(평탄화 전 25MB).
