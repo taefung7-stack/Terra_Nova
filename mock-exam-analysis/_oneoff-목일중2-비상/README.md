@@ -296,7 +296,7 @@ done
 - 표기: 프린트의 직선따옴표·아포스트로피는 곱슬형으로, `“unique”.`(마침표 따옴표 밖)·영국식 millimetres·`redness and swelling`(쉼표 없음)은 원문 그대로.
 - 검수: `_PDF-RAW-L8X.txt`(인쇄 줄 그대로) ↔ 정본 `node _xcheck.mjs L8X` 1350자 문자 단위 일치 · 기계 분할 문장 경계 19/19 일치 ·
   `verify L8X` 오류 0·경고 0 · overflow 0 · 실제 쪽수 = 빌드 로그(10p/4p) · 분석지 영어 ≥3회·해석 ≥2회, 암기장 정답·한글 19/19 · 글리프 깨짐 0 · PNG 육안 확인.
-- **삽화 아직 없음** — 프롬프트 2장은 `_ILLUSTRATION_PROMPTS.md` 맨 아래 L8X 절.
+- **삽화 2장 반영(2026-12-02)** — 원본 `dist/L8X/{1,2}.png`(3952×1232, 로컬 보관·gitignore)를 2000px 로 줄여 `assets/illust-{1,2}.png`. 합본 INTRO 3·7쪽, 빈 자리 0, overflow 0, 평탄화 후 약 0.76MB. 프롬프트는 `_ILLUSTRATION_PROMPTS.md` 맨 아래 L8X 절.
 
 ```bash
 cd mock-exam-analysis
