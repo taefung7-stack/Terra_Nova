@@ -16,6 +16,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SOURCE as SOURCE_MR5 } from './_SOURCE-MR5.js';
 import { SOURCE as SOURCE_MR6 } from './_SOURCE-MR6.js';
+import { SOURCE as SOURCE_MR7 } from './_SOURCE-MR7.js';
+import { SOURCE as SOURCE_MR8 } from './_SOURCE-MR8.js';
 import { countSMasks, flatten } from '../builder/goodnotes-safe.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -37,12 +39,28 @@ const LESSONS = {
     docTitle: '신서중 2학년 · 미래엔 Lesson 6-⑥ More Reading 본문분석 — Terra Nova',
     out: '신서중2_미래엔_Lesson6-More Reading_본문분석.pdf',
   },
+  MR7: {
+    source: SOURCE_MR7,
+    coverTitle: '신서중 2학년<br>미래엔 영어 2',
+    titleEn: 'How Do Animals Survive the Heat?',
+    coverSub: '미래엔(문영인) 중학교 영어 2<br>Lesson 7-⑦ More Reading',
+    docTitle: '신서중 2학년 · 미래엔 Lesson 7-⑦ More Reading 본문분석 — Terra Nova',
+    out: '신서중2_미래엔_Lesson7-More Reading_본문분석.pdf',
+  },
+  MR8: {
+    source: SOURCE_MR8,
+    coverTitle: '신서중 2학년<br>미래엔 영어 2',
+    titleEn: 'The Hidden Cost of Free Delivery',
+    coverSub: '미래엔(문영인) 중학교 영어 2<br>Lesson 8-⑦ More Reading',
+    docTitle: '신서중 2학년 · 미래엔 Lesson 8-⑦ More Reading 본문분석 — Terra Nova',
+    out: '신서중2_미래엔_Lesson8-More Reading_본문분석.pdf',
+  },
 };
 
 const lessonId = (process.argv[2] || 'MR5').toUpperCase();
 const LESSON = LESSONS[lessonId];
 if (!LESSON) {
-  console.error(`알 수 없는 지문: ${lessonId} (MR5 / MR6)`);
+  console.error(`알 수 없는 지문: ${lessonId} (MR5~MR8)`);
   process.exit(2);
 }
 const SOURCE = LESSON.source;

@@ -74,6 +74,19 @@ const LESSONS = {
     titleEn: 'A New Challenge on the Climbing Wall',
     out: '신서중2_미래엔_Lesson6-More Reading_본문암기.pdf',
   },
+  // ── 2026-12-02 추가 — Lesson 7-⑦ / 8-⑦ More Reading ──
+  MR7: {
+    lessonNo: 7,
+    coverSub: 'Lesson 7-⑦ More Reading',
+    titleEn: 'How Do Animals Survive the Heat?',
+    out: '신서중2_미래엔_Lesson7-More Reading_본문암기.pdf',
+  },
+  MR8: {
+    lessonNo: 8,
+    coverSub: 'Lesson 8-⑦ More Reading',
+    titleEn: 'The Hidden Cost of Free Delivery',
+    out: '신서중2_미래엔_Lesson8-More Reading_본문암기.pdf',
+  },
 };
 
 const esc = (s) => String(s ?? '')

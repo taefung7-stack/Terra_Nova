@@ -21,6 +21,8 @@ import { SOURCE as SOURCE_L5 } from './_SOURCE-L5.js';
 import { SOURCE as SOURCE_L6 } from './_SOURCE-L6.js';
 import { SOURCE as SOURCE_L7 } from './_SOURCE-L7.js';
 import { SOURCE as SOURCE_L8 } from './_SOURCE-L8.js';
+import { SOURCE as SOURCE_MR7 } from './_SOURCE-MR7.js';
+import { SOURCE as SOURCE_MR8 } from './_SOURCE-MR8.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -30,6 +32,8 @@ const LESSONS = [
   { id: 'L6', label: 'Lesson 6 · My First Skateboarding Lesson', source: SOURCE_L6 },
   { id: 'L7', label: 'Lesson 7 · Animals in Cold Places',        source: SOURCE_L7 },
   { id: 'L8', label: 'Lesson 8 · Comparing Prices',              source: SOURCE_L8 },
+  { id: 'MR7', label: 'Lesson 7-⑦ More Reading · How Do Animals Survive the Heat?', source: SOURCE_MR7 },
+  { id: 'MR8', label: 'Lesson 8-⑦ More Reading · The Hidden Cost of Free Delivery', source: SOURCE_MR8 },
 ];
 
 const only = (process.argv[2] || '').toUpperCase();

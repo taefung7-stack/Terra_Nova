@@ -325,3 +325,33 @@ L5 삽화는 각 챕터 INTRO 면(합본 p.3 / p.7 / p.11)에 본문 폭 전면�
 > ⚠️ **삽화 반영은 눈으로 확인해야 한다.** placeholder 인 채로도 빌드는 성공한다.
 > `pypdf` 로 페이지별 임베드 이미지를 세고, 텍스트에 `Illustration` 이 0건인지 볼 것
 > (교재 파이프라인에서 얻은 교훈 — 삽화 누락은 스키마·overflow 검사로 안 잡힌다).
+
+## More Reading 추가지문 MR7·MR8 — 본문분석 + 본문암기 (2026-12-02)
+
+학교 워크시트 사진 2장(Lesson 7-⑦ / 8-⑦ More Reading)으로 만들었다. MR5·MR6 와 같은 1챕터 구성이지만
+**저작은 L7·L8 방식**(`_author.mjs` 헬퍼 + `_author-MR7.mjs`·`_author-MR8.mjs`) — data/MR7·MR8 을 직접 고치지 말 것.
+
+| 지문 | 제목 | 문장 | 본문분석 | 본문암기 |
+|------|------|------|----------|----------|
+| MR7 | How Do Animals Survive the Heat? | 19 (카드 9) | 표지1 + 본문전문1 + 본문5 = **7p** | 표지1 + 문제2 + 정답1 = **4p** |
+| MR8 | The Hidden Cost of Free Delivery | 35 (카드 11) | 표지1 + 본문전문1(배율 0.71) + 본문6 = **8p** | 표지1 + 문제3 + 정답1 = **5p** |
+
+- **MR8 빈칸 (A)(B)(C)는 채워서 정본에 넣었다** — (A) App A, (B) ₩29,000(표 계산), (C) "doesn’t always mean the lowest price"(지윤의 8번 대사를 되받는 결론. 워크시트는 추측 서술형이라 정답이 하나가 아님).
+  가격표는 본문 문장이 아니라 카드 note·flow 에 적었다.
+- 해석은 워크시트에 없어서 새로 썼다. 워크시트 문제(MR7 제목·T/F)는 choices·카드 note 에 반영(hide_answer 라 choices 는 인쇄 안 됨, verify 규격 5지로 맞춤).
+- **글리프** — 한글 서체 구간에서 `₩`·`−`(U+2212)가 빈칸 렌더 → 한글 설명에선 "원"·"-" 로 쓰고, `styles/*.css` PretendardTN unicode-range 에 U+20A9·U+2212 추가(암기장 정답면 ₩29,000 복구).
+- 검수: verify 오류 0·경고 0 · overflow 0 · PNG 렌더 육안 확인. 삽화는 아직 자리표시(이미지 받으면 `dist/MR{7,8}/assets/illust-1.png` 에 넣고 재빌드).
+
+삽화 프롬프트(16:5, v8.1):
+
+- MR7: `Photorealistic nature photograph, wide banner composition. A vast sunny desert landscape: on the left a single camel with one large hump standing on soft golden sand dunes, in the center a tall green saguaro cactus with thick upward-reaching arms covered in fine spines, small dry desert shrubs and pebbles scattered on the sandy ground, distant hazy mountains on the horizon. natural soft diffused daylight, bright hazy sky, high-key exposure, low contrast, true-to-life color, sharp focus, warm sand beige, cactus green and pale blue sky. --no people, person, face, hands, text, letters, words, numbers, signage, logo, watermark, golden hour, sunset, dramatic lighting, neon, night, heavy shadows, dark moody grading, buildings, road, car, snow, ice, ocean --ar 16:5 --v 8.1 --style raw`
+- MR8: `Photorealistic food photograph, wide banner composition. A cozy wooden living room table with two open takeout boxes of crispy golden fried chicken, a smartphone lying face-down beside them, a small paper receipt roll and a pocket calculator, a few paper napkins and a bottle of soda, warm homey dinner mood, brightly lit. natural soft diffused daylight, bright airy room, high-key exposure, low contrast, true-to-life color, sharp focus, golden chicken brown, warm wood and soft cream white. --no people, person, face, hands, text, letters, words, numbers, signage, logo, watermark, golden hour, sunset, dramatic lighting, neon, night, heavy shadows, dark moody grading, screen content, menu, price tag, pizza, burger, restaurant, delivery scooter --ar 16:5 --v 8.1 --style raw`
+
+```bash
+cd mock-exam-analysis
+D=_oneoff-신서중2-미래엔; L=MR7   # 또는 MR8
+(cd $D && node _author-$L.mjs && node verify.mjs $L)
+node builder/build.mjs "$D/data/$L" "$D/dist/$L" --styles="$D/styles/analysis.css"
+node builder/check-overflow.mjs "$D/dist/$L/1.html"
+node builder/pdf.mjs "$D/dist/$L" && node $D/combine-more.mjs $L && node $D/build-memorize.mjs $L
+```
