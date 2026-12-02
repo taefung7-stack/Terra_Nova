@@ -739,3 +739,48 @@ node builder/goodnotes-safe.mjs "$D/dist/WE/신목고2-2기말_세계문화_Cult
 2 가죽 공방의 지갑과 악어 무늬 가죽 · 3 흙벽돌 농가의 암탉과 달걀 · 4 목초지의 당나귀 · 5 헛간 벽 틈의 쥐를 노려보는 고양이 ·
 6 스웨덴 얼어붙은 호수와 호숫가 목초지의 소. 생성 후 `dist/WI/assets/illust-{N}.jpg`(2200px 폭 JPEG, WE 와 같은 규격)로 넣고 pdf → combine → 평탄화.
 
+
+---
+
+# 기말 TS — Beautiful Train Stations (세계문화 Unit 4 "Travel: In Search of the Unseen" pp.128~135)
+
+**상태: 본문분석 완료 (2026-12-02).** 지도서 스캔 사진 6장에서 전사. 워크북·변형문제는 요청이 없어 만들지 않았다. 삽화는 프롬프트만(placeholder).
+
+| 산출물 | 페이지 | 파일 |
+|--------|--------|------|
+| 본문분석 합본 | 39p | `dist/TS/신목고2-2기말_세계문화_BeautifulTrainStations_본문분석_합본.pdf` (GoodNotes 평탄화 완료) |
+
+원문 정본 `_SOURCE-TS.js` **42문장**, 단순 산문(shape `plain`). 소제목(역) = 챕터, 맺음 문단은 Ch7.
+
+| Ch | 소재 | 문장 | 대표문제(인쇄 안 됨) |
+|----|------|------|----------|
+| 1 | INTRO — 기차 여행의 경이로움, 역 그 자체 | 5 | 주제 ② |
+| 2 | Helsinki Central (1919, 핀란드 동화·문학, 대통령 전용 대기실) | 5 | 내용 일치 ④ |
+| 3 | São Bento (옛 수도원 자리, 2만 장 아줄레주, Colaço 11년) | 6 | 내용 불일치 ⑤ |
+| 4 | Maputo Central (식민지 시대, 빅토리아 양식, Snake Lady = 1차 대전 기념비) | 9 | 내용 불일치 ③ |
+| 5 | Chhatrapati Shivaji Maharaj Terminus (1887 Victoria → 1996 → 2017 Maharaj, 사자·호랑이) | 7 | 내용 일치 ① |
+| 6 | Grand Central (40+ 플랫폼·지하 2층, 별자리 벽화, 연 2,600만) | 7 | 내용 일치 ② |
+| 7 | CLOSING — 기차 여행을 고려하라 | 3 | 요지 ④ |
+
+- 저작은 WI 와 같은 **스펙 → 생성기**: `_spec-TS/part{1,2}.mjs` → `node _author-TS.mjs` → `data/TS/*.json`. **JSON 직접 수정 금지.**
+- 지도서 주석(not only A but also B·재귀대명사 강조·분사구문·접속사 that 생략·worth -ing·with+명사·It is ~ that 강조·
+  A as well as B·It takes+사람+시간+to V·장소 부사구 도치·those who·관계부사 where 계속적 용법·as much A as B 등)은 카드에 "(지도서)"로,
+  교과서 질문 1~6 정답 근거와 Culture note(Colaço·Snake Lady·Shivaji)도 카드에 넣었다.
+- 전사 검수: `_PDF-RAW-TS.txt`(인쇄 줄 그대로) ↔ 정본 `node _xcheck-TS.mjs` 42문장 4,580자 오류 0, `--pdf` 합본 42문장 전부 ≥2회.
+  `verify-source TS` · `verify TS` · `verify-tags` 오류 0·경고 0 / overflow 7챕터 0 / 소프트마스크 150 → 0. 육안: São·Colaço·em dash·따옴표 정상.
+
+```bash
+cd mock-exam-analysis
+D=_oneoff-신목고-세계문학
+(cd $D && node _author-TS.mjs && node verify-source.mjs TS && node verify.mjs TS && node verify-tags.mjs && node _xcheck-TS.mjs)
+node builder/build.mjs "$D/data/TS" "$D/dist/TS" --styles="$D/styles/analysis.css"
+for n in 1 2 3 4 5 6 7; do node builder/check-overflow.mjs "$D/dist/TS/$n.html"; done
+node builder/pdf.mjs "$D/dist/TS"
+node $D/combine.mjs TS
+node builder/goodnotes-safe.mjs "$D/dist/TS/신목고2-2기말_세계문화_BeautifulTrainStations_본문분석_합본.pdf"
+(cd $D && node collect-prompts.mjs TS)      # → _ILLUSTRATION_PROMPTS-TS.md (7장)
+```
+
+삽화 소재(실사·사람/글자 배제·`--ar 16:5 --v 8.1 --style raw`): 1 빈 철골·유리 아치 승강장 · 2 화강암 역사와 시계탑 ·
+3 범선·풍경 아줄레주 타일 벽 · 4 흰·녹색 돔 역사와 옛 증기 기관차 · 5 사암 고딕 역사와 사자·호랑이 석조 · 6 청록 별자리 천장 ·
+7 기차 창가 좌석 너머 언덕과 강. 생성 후 `dist/TS/assets/illust-{N}.jpg`(2200px 폭 JPEG)로 넣고 pdf → combine → 평탄화.

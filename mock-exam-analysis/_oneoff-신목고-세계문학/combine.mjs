@@ -22,6 +22,7 @@ import { SOURCE as SOURCE_U2_RAW } from './_SOURCE-U2.js';
 import { SOURCE as SOURCE_U3_RAW } from './_SOURCE-U3.js';
 import { SOURCE as SOURCE_WE_RAW } from './_SOURCE-WE.js';
 import { SOURCE as SOURCE_WI_RAW } from './_SOURCE-WI.js';
+import { SOURCE as SOURCE_TS_RAW } from './_SOURCE-TS.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -45,6 +46,7 @@ const SOURCE_U3 = SOURCE_U3_RAW.map(ch => ({ ...ch, sentences: [...ch.sentences]
 /** WE(기말 World Englishes) — U3 와 같은 단순 산문 */
 const SOURCE_WE = SOURCE_WE_RAW.map(ch => ({ ...ch, sentences: [...ch.sentences] }));
 const SOURCE_WI = SOURCE_WI_RAW.map(ch => ({ ...ch, sentences: [...ch.sentences] }));
+const SOURCE_TS = SOURCE_TS_RAW.map(ch => ({ ...ch, sentences: [...ch.sentences] }));
 
 const LESSONS = {
   U1: {
@@ -90,6 +92,16 @@ const LESSONS = {
     coverSub: '신목고 2-2 기말 · 세계문화<br>Culture in Idioms (Language: Insights into Diversity)',
     docTitle: '신목고 2-2 기말 · 세계문화 Culture in Idioms 본문분석 합본 — Terra Nova',
     out: '../WE/신목고2-2기말_세계문화_CultureInIdioms_본문분석_합본.pdf',
+  },
+  /* TS — Unit 4 Travel: In Search of the Unseen 「Beautiful Train Stations」(pp.128~135). 빌드·완성 PDF 모두 dist/TS */
+  TS: {
+    source: SOURCE_TS,
+    lessonNo: null,
+    titleEn: 'Beautiful Train Stations',
+    coverTitle: '기말고사 대비',
+    coverSub: '신목고 2-2 기말 · 세계문화<br>Beautiful Train Stations (Travel: In Search of the Unseen)',
+    docTitle: '신목고 2-2 기말 · 세계문화 Beautiful Train Stations 본문분석 합본 — Terra Nova',
+    out: '신목고2-2기말_세계문화_BeautifulTrainStations_본문분석_합본.pdf',
   },
 };
 
