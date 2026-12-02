@@ -20,6 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SOURCE as SOURCE_L5 } from './_SOURCE-L5.js';
 import { SOURCE as SOURCE_L6 } from './_SOURCE-L6.js';
 import { SOURCE as SOURCE_L6X } from './_SOURCE-L6X.js';
+import { SOURCE as SOURCE_L8X } from './_SOURCE-L8X.js';
 import { SOURCE as SOURCE_L7 } from './_SOURCE-L7.js';
 import { SOURCE as SOURCE_L8 } from './_SOURCE-L8.js';
 import { SOURCE as SOURCE_L7B } from './_SOURCE-L7B.js';
@@ -65,6 +66,16 @@ const LESSONS = {
     coverSub: '비상(황종배) 중학교 영어 2<br>Lesson 6 Extra Reading · Day of Silence',
     docTitle: '목일중 2학년 · 비상 Lesson 6 Extra Reading 본문분석 합본 — Terra Nova',
     out: '목일중2_비상_Lesson6_ExtraReading_본문분석_합본.pdf',
+  },
+  /* 8과 추가 지문(학교 배부 프린트 Lesson 8 Extra Reading · Honey Bees, 2026-12-02 추가) */
+  L8X: {
+    source: SOURCE_L8X,
+    lessonNo: 8,
+    coverTitle: '목일중 2학년<br>비상 영어 2',
+    titleEn: 'Honey Bees',
+    coverSub: '비상(황종배) 중학교 영어 2<br>Lesson 8 Extra Reading · Honey Bees',
+    docTitle: '목일중 2학년 · 비상 Lesson 8 Extra Reading 본문분석 합본 — Terra Nova',
+    out: '목일중2_비상_Lesson8_ExtraReading_본문분석_합본.pdf',
   },
   L7: {
     source: SOURCE_L7,
@@ -112,7 +123,7 @@ const LESSONS = {
 const lessonId = (process.argv[2] || 'L5').toUpperCase();
 const LESSON = LESSONS[lessonId];
 if (!LESSON) {
-  console.error(`알 수 없는 과: ${lessonId} (L5 / L6 / L6X / L7 / L8 / L7B / L8B)`);
+  console.error(`알 수 없는 과: ${lessonId} (L5 / L6 / L6X / L7 / L8 / L7B / L8B / L8X)`);
   process.exit(2);
 }
 const SOURCE = LESSON.source;

@@ -277,3 +277,33 @@ for L in L7B L8B; do
   node builder/pdf.mjs "$D/dist/$L" && node $D/combine.mjs $L && node $D/build-memorize.mjs $L
 done
 ```
+
+## 추가 지문 — Lesson 8 Extra Reading · Honey Bees (`L8X`, 2026-12-02)
+
+학교 배부 프린트(Lesson 8 Extra Reading, 2-2) 사진 1장(필기 포함). L6X 와 같은 방식으로 별도 과 ID **`L8X`**.
+
+| Ch | 제목 | 원문 문장 | 분석 카드 |
+|----|------|-----------|-----------|
+| 1 | Honey Bees — 펌프처럼 움직이는 벌침 (1문단) | 9 | 6 |
+| 2 | When a Bee Stings — 증상과 응급 처치 (2문단) | 10 | 6 |
+| | **합계** | **19** | **12** |
+
+- `dist/L8X/목일중2_비상_Lesson8_ExtraReading_본문분석_합본.pdf` — 표지1+본문전문1+본문8 = **10p** (GoodNotes 평탄화)
+- `dist/L8X/목일중2_비상_Lesson8_ExtraReading_본문암기.pdf` — 표지1+문제2(10+9)+정답1 = **4p**
+- 저작은 L7·L8 방식: `_author-L8X.mjs` → `data/L8X/*.json`(직접 수정 금지). 해석은 프린트에 없어 새로 썼다.
+- 필기(간접의문문 why · keep -ing / keep O -ing · 목적의 to부정사 · 주격 관계대명사 that/who · help O 동사원형 · is stung ·
+  as quickly as possible · stop A from B · 가주어/진주어 · 조건절 현재시제 · 단어표 뜻)를 카드에 [수업 필기]로 반영.
+- 표기: 프린트의 직선따옴표·아포스트로피는 곱슬형으로, `“unique”.`(마침표 따옴표 밖)·영국식 millimetres·`redness and swelling`(쉼표 없음)은 원문 그대로.
+- 검수: `_PDF-RAW-L8X.txt`(인쇄 줄 그대로) ↔ 정본 `node _xcheck.mjs L8X` 1350자 문자 단위 일치 · 기계 분할 문장 경계 19/19 일치 ·
+  `verify L8X` 오류 0·경고 0 · overflow 0 · 실제 쪽수 = 빌드 로그(10p/4p) · 분석지 영어 ≥3회·해석 ≥2회, 암기장 정답·한글 19/19 · 글리프 깨짐 0 · PNG 육안 확인.
+- **삽화 아직 없음** — 프롬프트 2장은 `_ILLUSTRATION_PROMPTS.md` 맨 아래 L8X 절.
+
+```bash
+cd mock-exam-analysis
+D=_oneoff-목일중2-비상
+(cd $D && node _xcheck.mjs L8X && node _author-L8X.mjs && node verify.mjs L8X)
+node builder/build.mjs "$D/data/L8X" "$D/dist/L8X" --styles="$D/styles/analysis.css"
+for n in 1 2; do node builder/check-overflow.mjs "$D/dist/L8X/$n.html"; done
+node builder/pdf.mjs "$D/dist/L8X" && node $D/combine.mjs L8X && node $D/build-memorize.mjs L8X
+node builder/goodnotes-safe.mjs "$D/dist/L8X/목일중2_비상_Lesson8_ExtraReading_본문분석_합본.pdf"
+```

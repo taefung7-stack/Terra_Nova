@@ -361,3 +361,22 @@ Photorealistic still-life photograph, wide banner composition. Adventure race ge
 Photorealistic landscape photograph, wide banner composition. A small bright orange checkpoint flag on a slim pole planted at the top of a rocky ridge, overlooking a sweeping Patagonian panorama of turquoise lakes, glaciers and distant mountains, the end of a long wild journey, wide open sky above. natural soft diffused daylight, bright overcast sky, high-key exposure, low contrast, clean bright palette, sky blue, glacier white and bright orange accent. --no text, letters, words, numbers, signage, logo, brand, watermark, people, person, hands, faces, sunset, golden hour, night, dark moody grading, heavy shadows, bikes, kayaks, ropes, maps, first-aid kit, tents, banners --ar 16:5 --v 8.1
 ```
 
+
+
+---
+
+## L8X — Lesson 8 Extra Reading · Honey Bees (2026-12-02)
+
+원본을 `dist/L8X/{1,2}.png` 로 받아 가로 2000px 로 줄여 `dist/L8X/assets/illust-{1,2}.png` 에 넣고 pdf → combine 재실행.
+
+### 1. 벌침의 원리 — 해바라기 위의 꿀벌 + 뒤쪽의 작은 약 펌프
+
+```
+A single honey bee resting on a bright yellow sunflower in close-up, its small stinger and striped body shown clearly, a tiny glass medical pump device lying on a white lab table in the soft-focus background, theme of nature inspiring science, golden yellow, honey amber and clean white palette, cinematic editorial illustration blended with painterly 3D rendering, bright vivid high-key daylight, cheerful airy mood, crisp clean composition, wide banner composition with the subject centered --ar 16:5 --v 8.1 --no text, letters, words, numbers, logos, labels, watermark, signature, people, person, faces, hands, needles, syringes, blood, dark mood, gloom, fog, night, muted colors, swarms, beehive crowds
+```
+
+### 2. 벌에 쏘였을 때 — 얼음주머니·비누·물·구급상자
+
+```
+A tidy first-aid scene on a sunny garden patio table: a small blue ice pack, a bar of soap beside a bowl of clear water, a soft towel and a white first-aid box, one honey bee resting on a nearby lavender flower in the background, calm and safe mood of caring for a bee sting, fresh sky blue, lavender and clean white palette, cinematic editorial illustration blended with painterly 3D rendering, bright vivid high-key daylight, cheerful airy mood, crisp clean composition, wide banner composition with the subject centered --ar 16:5 --v 8.1 --no text, letters, words, numbers, logos, labels, watermark, signature, people, person, faces, hands, needles, syringes, blood, dark mood, gloom, fog, night, muted colors, swarms, beehives
+```

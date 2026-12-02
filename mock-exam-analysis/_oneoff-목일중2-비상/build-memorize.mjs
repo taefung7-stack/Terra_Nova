@@ -53,6 +53,14 @@ const LESSONS = {
     out: '목일중2_비상_Lesson6_ExtraReading_본문암기.pdf',
     qSplit: [11, 11],
   },
+  /* 8과 추가 지문(Extra Reading · Honey Bees, 2026-12-02) — 19문장 → 10+9 */
+  L8X: {
+    lessonNo: 8,
+    lessonLabel: 'Lesson 8 Extra Reading',
+    titleEn: 'Honey Bees',
+    out: '목일중2_비상_Lesson8_ExtraReading_본문암기.pdf',
+    qSplit: [10, 9],
+  },
   L7: {
     lessonNo: 7,
     titleEn: 'Food Brings Us Together',
@@ -89,7 +97,7 @@ const esc = (s) => String(s ?? '')
 /* ── 한 과 빌드 ───────────────────────────────────────────────── */
 async function buildOne(lessonId) {
   const LESSON = LESSONS[lessonId];
-  if (!LESSON) { console.error(`알 수 없는 과: ${lessonId} (L5 / L6 / L6X / L7 / L8 / L7B / L8B)`); process.exit(2); }
+  if (!LESSON) { console.error(`알 수 없는 과: ${lessonId} (L5 / L6 / L6X / L7 / L8 / L7B / L8B / L8X)`); process.exit(2); }
 
   const { SOURCE } = await import(`./_SOURCE-${lessonId}.js`);
   const DIST = path.join(__dirname, 'dist', lessonId);
