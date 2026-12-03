@@ -43,6 +43,21 @@ const LESSONS = {
     out: '신서중1_미래엔_Lesson7_본문암기.pdf',
     qPageCount: 4,   // 53문장 → 14+14+14+11 (기본이면 12×4+5)
   },
+  /* 2026-12-03 추가지문(학교 워크시트 사진) — 본문분석(combine-more.mjs)과 같은 data/{PR6,PR7} 를 읽는다 */
+  PR6: {
+    lessonNo: 6,
+    coverSub: 'Lesson 6 Plus Reading',
+    titleEn: 'What Do You Want to Be?',
+    out: '신서중1_미래엔_Lesson6-Plus Reading_본문암기.pdf',
+    qPageCount: 2,   // 28문장 → 14+14 (기본 12 상한이면 12+12+4)
+  },
+  PR7: {
+    lessonNo: 7,
+    coverSub: 'Lesson 7 추가지문',
+    titleEn: 'Which Language Has the Most Words?',
+    out: '신서중1_미래엔_Lesson7-추가지문_본문암기.pdf',
+    qPageCount: 1,   // 14문장 → 한 장(L7 이 장당 14문항으로 들어감)
+  },
 };
 
 const esc = (s) => String(s ?? '')
@@ -51,7 +66,7 @@ const esc = (s) => String(s ?? '')
 /* ── 한 과 빌드 ───────────────────────────────────────────────── */
 async function buildOne(lessonId) {
   const LESSON = LESSONS[lessonId];
-  if (!LESSON) { console.error(`알 수 없는 과: ${lessonId} (L6 / L7)`); process.exit(2); }
+  if (!LESSON) { console.error(`알 수 없는 과: ${lessonId} (L6 / L7 / PR6 / PR7)`); process.exit(2); }
 
   const { SOURCE } = await import(`./_SOURCE-${lessonId}.js`);
   const DIST = path.join(__dirname, 'dist', lessonId);

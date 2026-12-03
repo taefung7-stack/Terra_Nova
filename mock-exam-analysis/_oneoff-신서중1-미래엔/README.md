@@ -28,3 +28,29 @@ node _make-data.mjs                 # 정본 + 해석 → data/{L}/{N}.json
 node build-memorize.mjs             # L6·L7 (한 과만: node build-memorize.mjs L7)
 python _memaudit-extract.py && node _memaudit.mjs
 ```
+
+## 추가지문 PR6·PR7 — 본문분석 + 본문암기 (2026-12-03)
+
+학교 워크시트 사진 2장으로 제작. 도구는 `_oneoff-신서중2-미래엔` More Reading(MR7·MR8) 방식 복제:
+`_author.mjs`(헬퍼) + `_author-PR6.mjs`·`_author-PR7.mjs` → `data/PR{6,7}/N.json`(분석지·암기장 공용), `verify.mjs`, `combine-more.mjs`, `styles/analysis.css`(PretendardTN 에 `&` 포함).
+**data/PR6·PR7 을 직접 고치지 말 것.**
+
+| 지문 | 제목 | 문장 | 본문분석 | 본문암기 |
+|------|------|------|----------|----------|
+| PR6 | Unit 6 Dear Future Me &lt;Plus Reading&gt; · What Do You Want to Be? | 28 — **2챕터**(1~12 도입+Jenny / 13~28 Mia+Leo+맺음말) | 표지1 + 본문전문2 + 본문14 = **17p** | 표지1 + 문제2(14·14) + 정답1 = **4p** |
+| PR7 | (Lesson 7 연계 추가지문) Which Language Has the Most Words? | 14 — 1챕터 | 표지1 + 본문전문1 + 본문6 = **8p** | 표지1 + 문제1 + 정답1 = **3p** |
+
+- 문장마다 분석 카드 1개(신서중2 MR8 교훈). 해석은 워크시트에 없어 새로 썼다. 학생 필기·이름·학번은 옮기지 않았다.
+- PR6 화자 표시(Jenny:/Mia:/Leo:)는 답변 첫 문장 앞에만. PR7 각주 별표(*Germanic)는 빼고 어휘표에 뜻을 넣었다.
+- 문제: PR6 Ch1 = 워크시트 1번(언급 안 된 직업, ③ firefighter). PR6 Ch2·PR7 은 새로 구성(PR7 은 워크시트 발문만 보이고 보기가 사진에서 잘림). hide_answer 라 보기는 인쇄 안 됨. 정답 3/4/2.
+- PR7 이 Lesson 7 연계라는 건 사진에 단원 표기가 없어 추정 — 표지 "Lesson 7 추가지문".
+- 검수: verify 오류 0·경고 0 · overflow 0 · PNG 렌더 육안 확인(글리프 깨짐 없음). 삽화 3장은 자리표시(프롬프트는 각 `_author-PR*.mjs` 의 prompt).
+
+```bash
+cd mock-exam-analysis
+D=_oneoff-신서중1-미래엔; L=PR6   # 또는 PR7
+(cd $D && node _author-$L.mjs && node verify.mjs $L)
+node builder/build.mjs "$D/data/$L" "$D/dist/$L" --styles="$D/styles/analysis.css"
+for f in $D/dist/$L/[0-9].html; do node builder/check-overflow.mjs $f; done
+node builder/pdf.mjs "$D/dist/$L" && node $D/combine-more.mjs $L && node $D/build-memorize.mjs $L
+```
