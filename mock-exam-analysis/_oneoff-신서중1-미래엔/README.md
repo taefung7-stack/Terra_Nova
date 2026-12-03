@@ -44,7 +44,7 @@ python _memaudit-extract.py && node _memaudit.mjs
 - PR6 화자 표시(Jenny:/Mia:/Leo:)는 답변 첫 문장 앞에만. PR7 각주 별표(*Germanic)는 빼고 어휘표에 뜻을 넣었다.
 - 문제: PR6 Ch1 = 워크시트 1번(언급 안 된 직업, ③ firefighter). PR6 Ch2·PR7 은 새로 구성(PR7 은 워크시트 발문만 보이고 보기가 사진에서 잘림). hide_answer 라 보기는 인쇄 안 됨. 정답 3/4/2.
 - PR7 이 Lesson 7 연계라는 건 사진에 단원 표기가 없어 추정 — 표지 "Lesson 7 추가지문".
-- 검수: verify 오류 0·경고 0 · overflow 0 · PNG 렌더 육안 확인(글리프 깨짐 없음). 삽화 3장은 자리표시(프롬프트는 각 `_author-PR*.mjs` 의 prompt).
+- 검수: verify 오류 0·경고 0 · overflow 0 · PNG 렌더 육안 확인(글리프 깨짐 없음). 삽화 3장 반영(2026-12-03) — 원본 `dist/PR{6,7}/N.png`(3952px, gitignore)를 2000px 로 줄여 `assets/illust-N.png`. 합본 이미지 PR6 p.4·10 / PR7 p.3.
 
 ```bash
 cd mock-exam-analysis
