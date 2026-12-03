@@ -203,7 +203,7 @@ const chapters = [
         ],
       },
     ],
-    prompt: `Photorealistic still-life photograph, wide banner composition. A bright library reading table with several thick old dictionaries stacked and open with plain blank cream pages, a vintage globe beside them, a magnifying glass and wooden letter-free alphabet blocks scattered, a tall bookshelf in soft focus behind, soft window light. ${LIGHT}, warm cream, soft blue globe and natural wood. ${NO}, computer, phone, map labels --ar 16:5 --v 8.1 --style raw`,
+    prompt: `Photorealistic still-life photograph, wide banner composition. A bright library reading table with several thick old dictionaries stacked and open with plain blank cream pages, a vintage globe beside them, a magnifying glass and a few plain wooden blocks scattered, a tall bookshelf in soft focus behind, soft window light. ${LIGHT}, warm cream, soft blue globe and natural wood. ${NO}, computer, phone, map labels --ar 16:5 --v 8.1 --style raw`,
   },
 ];
 
