@@ -23,6 +23,7 @@ import { SOURCE as SOURCE_U3_RAW } from './_SOURCE-U3.js';
 import { SOURCE as SOURCE_WE_RAW } from './_SOURCE-WE.js';
 import { SOURCE as SOURCE_WI_RAW } from './_SOURCE-WI.js';
 import { SOURCE as SOURCE_TS_RAW } from './_SOURCE-TS.js';
+import { SOURCE as SOURCE_PP_RAW } from './_SOURCE-PP.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -71,6 +72,7 @@ const LESSONS = [
   { id: 'WE', label: '기말 · World Englishes', source: flattenPlain(SOURCE_WE_RAW) },
   { id: 'WI', label: '기말 · Culture in Idioms', source: flattenPlain(SOURCE_WI_RAW) },
   { id: 'TS', label: '기말 · Beautiful Train Stations', source: flattenPlain(SOURCE_TS_RAW) },
+  { id: 'PP', label: '기말 · Passports Open Windows to Cultures', source: flattenPlain(SOURCE_PP_RAW) },
 ];
 
 const only = (process.argv[2] || '').toUpperCase();

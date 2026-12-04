@@ -23,6 +23,7 @@ import { SOURCE as SOURCE_U3_RAW } from './_SOURCE-U3.js';
 import { SOURCE as SOURCE_WE_RAW } from './_SOURCE-WE.js';
 import { SOURCE as SOURCE_WI_RAW } from './_SOURCE-WI.js';
 import { SOURCE as SOURCE_TS_RAW } from './_SOURCE-TS.js';
+import { SOURCE as SOURCE_PP_RAW } from './_SOURCE-PP.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -47,6 +48,7 @@ const SOURCE_U3 = SOURCE_U3_RAW.map(ch => ({ ...ch, sentences: [...ch.sentences]
 const SOURCE_WE = SOURCE_WE_RAW.map(ch => ({ ...ch, sentences: [...ch.sentences] }));
 const SOURCE_WI = SOURCE_WI_RAW.map(ch => ({ ...ch, sentences: [...ch.sentences] }));
 const SOURCE_TS = SOURCE_TS_RAW.map(ch => ({ ...ch, sentences: [...ch.sentences] }));
+const SOURCE_PP = SOURCE_PP_RAW.map(ch => ({ ...ch, sentences: [...ch.sentences] }));
 
 const LESSONS = {
   U1: {
@@ -102,6 +104,16 @@ const LESSONS = {
     coverSub: '신목고 2-2 기말 · 세계문화<br>Beautiful Train Stations (Travel: In Search of the Unseen)',
     docTitle: '신목고 2-2 기말 · 세계문화 Beautiful Train Stations 본문분석 합본 — Terra Nova',
     out: '신목고2-2기말_세계문화_BeautifulTrainStations_본문분석_합본.pdf',
+  },
+  /* PP — Unit 4 Travel: In Search of the Unseen 「Passports Open Windows to Cultures」(pp.140~144). 빌드·완성 PDF 모두 dist/PP */
+  PP: {
+    source: SOURCE_PP,
+    lessonNo: null,
+    titleEn: 'Passports Open Windows to Cultures',
+    coverTitle: '기말고사 대비',
+    coverSub: '신목고 2-2 기말 · 세계문화<br>Passports Open Windows to Cultures (Travel: In Search of the Unseen)',
+    docTitle: '신목고 2-2 기말 · 세계문화 Passports Open Windows to Cultures 본문분석 합본 — Terra Nova',
+    out: '신목고2-2기말_세계문화_Passports_본문분석_합본.pdf',
   },
 };
 

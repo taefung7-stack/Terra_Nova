@@ -789,3 +789,50 @@ node builder/goodnotes-safe.mjs "$D/dist/TS/신목고2-2기말_세계문화_Beau
 원본 7장(3952×1232, `dist/TS/{N}.png`, 로컬 보관·gitignore)을 2200px 폭 JPEG `dist/TS/assets/illust-{N}.jpg` 로 줄여 넣고 pdf → combine → 평탄화.
 합본 INTRO 면 3·8·13·18·24·29·34쪽에 이미지, placeholder 0, overflow 0, `_xcheck-TS --pdf` 오류 0. 콘택트시트로 지문 대응·깨진 글자 없음 확인.
 합본 약 2.7MB(평탄화 전 25MB).
+
+---
+
+# 기말 PP — Passports Open Windows to Cultures (세계문화 Unit 4 "Travel: In Search of the Unseen" pp.140~144)
+
+**상태: 본문분석 완료 (2026-12-04).** 지도서 사진 5장에서 전사. 워크북·변형문제는 요청이 없어 만들지 않았다. 삽화는 프롬프트만(placeholder).
+
+| 산출물 | 페이지 | 파일 |
+|--------|--------|------|
+| 본문분석 합본 | 38p | `dist/PP/신목고2-2기말_세계문화_Passports_본문분석_합본.pdf` (GoodNotes 평탄화) |
+
+원문 정본 `_SOURCE-PP.js` **41문장**, 단순 산문(shape `plain`). 소제목(나라) = 챕터, 맺음 문단은 Ch6.
+
+| Ch | 소재 | 문장 | 대표문제(인쇄 안 됨) |
+|----|------|------|----------|
+| 1 | INTRO — 여권 = 신분 확인 문서 + 문화를 보여 주는 예술품, 디자인 변화(보안·문화) | 9 | 주제 ③ |
+| 2 | Belgium — 스머프·틴틴, 로켓(1954, 암스트롱 15년 전), 실루엣·자외선 | 9 | 내용 불일치 ④ |
+| 3 | Lebanon — 삼나무(영원·행복·번영), 지중해 남색, 48쪽 해 → 자외선에 달, 페니키아인 | 8 | 내용 일치 ① |
+| 4 | Indonesia — 클리무투산 분화구 호수, 와양 그림자 인형극, 코모도왕도마뱀, 17,000개 섬 | 5 | 내용 불일치 ⑤ |
+| 5 | New Zealand — Kiwis, 영어·마오리어, 은고사리, 아스트롤라베, 정착민·마오리족 공존 | 6 | 내용 일치 ② |
+| 6 | CLOSING — 여권 = 문화적 정체성, 문화 간 교류·이해·화합 | 4 | 요지 ③ |
+
+- 저작은 TS 와 같은 **스펙 → 생성기**: `_spec-PP/part{1,2}.mjs` → `node _author-PP.mjs` → `data/PP/*.json`. **JSON 직접 수정 금지.** 문장마다 카드 1개(41카드).
+- 지도서 주석(목적격 관계대명사 생략·not only A but (also) B·as 세 용법(~로서/~하면서/~처럼)·분사구문·현재 완료·부사적 용법(목적)·
+  과거/현재 분사구 후치 수식·장소 부사구 도치·remind A of B·계속적 용법·used to·간접의문문·가주어/진주어·동격·목적격 보어(수동)·
+  형용사 후치 수식(something unique / elements present in)·관계 부사 where 등)은 카드에 "(지도서)"로, 교과서 질문 1~5 정답 근거와
+  Culture note(Hergé·Phoenicia)도 카드에 넣었다. 해석은 교과서 우리말을 문장 단위로 옮겼다(사진에서 잘린 부분은 보충).
+- 전사 검수: `_PDF-RAW-PP.txt`(인쇄 줄 그대로, 사진에서 따로 전사) ↔ 정본 `node _xcheck-PP.mjs` 41문장 4,591자 오류 0.
+  `_xcheck-PP` 분할 정규식은 **`Mt.` 뒤에서 끊지 않는다**(Indonesia "Mt. Kelimutu" — 약어 오분할 함정).
+  `verify-source PP` · `verify PP` · `verify-tags` 오류 0·경고 0 / overflow 6챕터 0.
+- 표기: Hergé·Māori 발음 구별 부호 유지, `"wayang,"` 콤마는 따옴표 안. 흐름 아이콘에 국기 이모지 금지(글자로 렌더) — 벨기에는 🧇.
+
+```bash
+cd mock-exam-analysis
+D=_oneoff-신목고-세계문학
+(cd $D && node _author-PP.mjs && node verify-source.mjs PP && node verify.mjs PP && node verify-tags.mjs && node _xcheck-PP.mjs)
+node builder/build.mjs "$D/data/PP" "$D/dist/PP" --styles="$D/styles/analysis.css"
+for n in 1 2 3 4 5 6; do node builder/check-overflow.mjs "$D/dist/PP/$n.html"; done
+node builder/pdf.mjs "$D/dist/PP"
+node $D/combine.mjs PP
+node builder/goodnotes-safe.mjs "$D/dist/PP/신목고2-2기말_세계문화_Passports_본문분석_합본.pdf"
+(cd $D && node collect-prompts.mjs PP)      # → _ILLUSTRATION_PROMPTS-PP.md (6장)
+```
+
+삽화 소재(실사·사람/글자 배제·`--ar 16:5 --v 8.1 --style raw`): 1 비행기 창가 테이블 위 빈 표지 남색 수첩과 구름 · 2 체크무늬 장난감 로켓·배낭·지구본 ·
+3 산비탈의 레바논 삼나무와 지중해 · 4 클리무투산의 서로 다른 색 분화구 호수 · 5 습한 숲의 은고사리 · 6 비행기가 보이는 빈 공항 라운지.
+생성 후 `dist/PP/{N}.png` 로 주면 2200px 폭 JPEG `dist/PP/assets/illust-{N}.jpg` 로 줄여 넣고 pdf → combine → 평탄화.
