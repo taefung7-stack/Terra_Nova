@@ -43,7 +43,9 @@ if (process.argv.includes('--pdf')) {
   const flat = (t) => t.replace(/\s+/g, '');
   /* 분석 카드 영문에는 끊어읽기 ' / ' 가 끼어 있어 그대로는 PASSAGE 1회만 잡힌다 → 걷어내고 센다
      (이 합본은 본문 전문 페이지가 없어 PASSAGE + 카드 = 2회가 기대값) */
-  const txt = flat(fs.readFileSync(path.join(D, 'dist', '_audit', 'PP-combined.txt'), 'utf8').replace(/\s\/\s/g, ' '));
+  /* ★ Māori 의 ā 는 Chrome 이 글꼴을 서브셋할 때 ToUnicode 매핑을 빠뜨려 텍스트 레이어에서 U+0000 으로 나온다
+     (인쇄·화면은 정상 ā — 육안 확인. 챕터 PDF 도 같아 평탄화 탓이 아님). 대조할 때만 ā 로 되돌린다. */
+  const txt = flat(fs.readFileSync(path.join(D, 'dist', '_audit', 'PP-combined.txt'), 'utf8').replace(/\u0000/g, 'ā').replace(/\s\/\s/g, ' '));
   let n = 0;
   for (const ch of SOURCE) for (const s of ch.sentences) {
     const hits = txt.split(flat(s)).length - 1;

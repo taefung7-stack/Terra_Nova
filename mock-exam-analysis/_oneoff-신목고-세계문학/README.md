@@ -819,6 +819,9 @@ node builder/goodnotes-safe.mjs "$D/dist/TS/신목고2-2기말_세계문화_Beau
 - 전사 검수: `_PDF-RAW-PP.txt`(인쇄 줄 그대로, 사진에서 따로 전사) ↔ 정본 `node _xcheck-PP.mjs` 41문장 4,591자 오류 0.
   `_xcheck-PP` 분할 정규식은 **`Mt.` 뒤에서 끊지 않는다**(Indonesia "Mt. Kelimutu" — 약어 오분할 함정).
   `verify-source PP` · `verify PP` · `verify-tags` 오류 0·경고 0 / overflow 6챕터 0.
+- `_xcheck-PP --pdf` 합본 41문장 전부 ≥2회, 오류 0. 평탄화 소프트마스크 170 → 0, 4.9MB → 2.4MB.
+  **함정**: Māori 의 `ā` 가 PDF 텍스트 레이어에서 `U+0000` 으로 추출된다(Chrome 글꼴 서브셋의 ToUnicode 누락 — 챕터 PDF 도 같음).
+  인쇄·화면은 정상 ā(육안 확인)라 그대로 두고, 대조 스크립트만 `U+0000 → ā` 로 되돌려 센다. PDF 에서 "Māori" 검색은 안 걸린다.
 - 표기: Hergé·Māori 발음 구별 부호 유지, `"wayang,"` 콤마는 따옴표 안. 흐름 아이콘에 국기 이모지 금지(글자로 렌더) — 벨기에는 🧇.
 
 ```bash
