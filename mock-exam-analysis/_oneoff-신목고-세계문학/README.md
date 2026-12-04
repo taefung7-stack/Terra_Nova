@@ -839,3 +839,8 @@ node builder/goodnotes-safe.mjs "$D/dist/PP/신목고2-2기말_세계문화_Pass
 삽화 소재(실사·사람/글자 배제·`--ar 16:5 --v 8.1 --style raw`): 1 비행기 창가 테이블 위 빈 표지 남색 수첩과 구름 · 2 체크무늬 장난감 로켓·배낭·지구본 ·
 3 산비탈의 레바논 삼나무와 지중해 · 4 클리무투산의 서로 다른 색 분화구 호수 · 5 습한 숲의 은고사리 · 6 비행기가 보이는 빈 공항 라운지.
 생성 후 `dist/PP/{N}.png` 로 주면 2200px 폭 JPEG `dist/PP/assets/illust-{N}.jpg` 로 줄여 넣고 pdf → combine → 평탄화.
+
+## PP 삽화 — 2026-12-04 반영 완료
+원본 6장(3952×1232, `dist/PP/{N}.png`, 로컬 보관·gitignore)을 2200px 폭 JPEG `dist/PP/assets/illust-{N}.jpg` 로 줄여 넣고 pdf → combine → 평탄화.
+합본 INTRO 면 3·10·17·24·29·35쪽에 이미지, placeholder 0, overflow 0, `_xcheck-PP --pdf` 오류 0. 콘택트시트로 지문 대응 확인.
+합본 약 2.6MB(평탄화 전 8.8MB). 1번(비행기 창가) 오른쪽 끝에 손 일부가 살짝 보인다 — 인쇄상 경미해 그대로 둠.
