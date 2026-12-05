@@ -18,12 +18,14 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SOURCE as SOURCE_EX } from './_SOURCE-EX.js';
+import { SOURCE as SOURCE_EX2 } from './_SOURCE-EX2.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /** 과(lesson)별 정본 + 데이터 경로 */
 const LESSONS = [
   { id: 'EX', label: '영어B 기말 추가지문 5편 (7·8·9·10·영상 스크립트)', source: SOURCE_EX },
+  { id: 'EX2', label: '2학기 기말 추가 독해 자료 1 (Frictionmaxxing)', source: SOURCE_EX2 },
 ];
 
 const only = (process.argv[2] || '').toUpperCase();

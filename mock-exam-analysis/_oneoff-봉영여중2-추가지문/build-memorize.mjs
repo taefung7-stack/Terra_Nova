@@ -39,6 +39,16 @@ const LESSONS = {
     out: '봉영여중2_영어B_기말추가지문_본문암기.pdf',
     /* 2026-11-25 사용자 요청: 15문장 이하 지문은 한 페이지에. 16문장인 8번만 2장. */
     qSplitByCh: { 7: [13], 8: [8, 8], 9: [11], 10: [13], 11: [13] },
+    coverTitle: '봉영여중 2학년<br>영어B 기말 추가지문',
+    coverSub: '추가지문 7 · 8 · 9 · 10<br>영상 스크립트 · Wenger Patagonian Expedition Race',
+  },
+  /* 2026-12-05 추가 — 2학년 2학기 기말고사 추가 독해 자료 1 (10문장 → 1장) */
+  EX2: {
+    out: '봉영여중2_기말추가독해1_Frictionmaxxing_본문암기.pdf',
+    qSplitByCh: { 1: [10] },
+    coverTitle: '봉영여중 2학년<br>2학기 기말 추가 독해 자료',
+    coverSub: '추가 독해 자료 1<br>Frictionmaxxing',
+    examTag: '봉영여중 2학년 · 2학기 기말 추가 독해',
   },
 };
 
@@ -79,7 +89,7 @@ async function buildOne(lessonId) {
 
   /* ── 페이지 조립 헬퍼 ── */
   const pageHead = (subtitle) => `  <header class="page-head">
-    <span class="exam-tag">봉영여중 2학년 · 영어B 기말 추가지문</span>
+    <span class="exam-tag">${LESSON.examTag ?? '봉영여중 2학년 · 영어B 기말 추가지문'}</span>
     <span class="sep">|</span>
     <span class="grade-tag">2학년</span>
     <span class="sep">·</span>
@@ -132,8 +142,8 @@ ${chunk.map(aRow).join('\n')}
   const cover = `<section class="page cover-page">
   <div class="cover-wrap">
     <div class="cover-brand">Terra Nova</div>
-    <div class="cover-title">봉영여중 2학년<br>영어B 기말 추가지문</div>
-    <div class="cover-sub">추가지문 7 · 8 · 9 · 10<br>영상 스크립트 · Wenger Patagonian Expedition Race</div>
+    <div class="cover-title">${LESSON.coverTitle}</div>
+    <div class="cover-sub">${LESSON.coverSub}</div>
     <div class="cover-meta">본문 암기 · 원문 ${items.length}문장 전수</div>
   </div>
 </section>`;
@@ -187,7 +197,7 @@ ${chunk.map(aRow).join('\n')}
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>봉영여중 2학년 영어B 기말 추가지문 본문암기 — Terra Nova</title>
+<title>${LESSON.coverTitle.replace("<br>", " ")} 본문암기 — Terra Nova</title>
 <link rel="stylesheet" href="${cssHref}">
 <style>${extraCss}</style>
 </head>

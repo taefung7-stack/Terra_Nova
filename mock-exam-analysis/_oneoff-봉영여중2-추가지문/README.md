@@ -126,3 +126,30 @@ cp "$D/dist/EXV/variant-book.pdf" "$D/dist/EXV/봉영여중2_영어B_기말추�
 
 사용자 요청 — 15문장 이하 지문은 한 페이지에. `build-memorize.mjs` `qSplitByCh` 를 `7:[13] 8:[8,8] 9:[11] 10:[13] 11:[13]` 으로 바꿨다
 (빌더가 페이지마다 실측해 넘치면 중단 — 13문항 통과). 13p → **9p**. `_rawdiff-EX.py` 재대조 오류 0.
+
+## 추가 독해 자료 1 — Frictionmaxxing (EX2, 2026-12-05)
+
+사용자 사진 1장(「2학년 2학기 기말고사 추가 독해 자료」 1번, 필기 포함). 기존 EX(7~11)와 별개 프린트라 과 ID `EX2`, 지문 번호 1.
+산출물은 `dist/EX2/` 에서 빌드하고 `dist/EX/` 에도 복사했다.
+
+| 파일 | 구성 |
+|------|------|
+| `봉영여중2_기말추가독해1_Frictionmaxxing_본문분석.pdf` | 표지 1 + 본문 전문 1 + 분석 5 = **7p** |
+| `봉영여중2_기말추가독해1_Frictionmaxxing_본문암기.pdf` | 표지 1 + 문제 1(10문항) + 정답 1 = **3p** |
+
+- 필기 반영: 5형식 make/help O.C, 병렬 ①②③, as ~함에 따라, get used to(전치사 to), feel + 형용사, to handle,
+  동명사 주어 ①②③(experiencing / dealing with / learning), suggest 제안하다, , which 계속적 용법, choosing to,
+  try to(노력하다 ○)/try -ing(×), on our own, 여백 calculator 계산기, Just as, mentally(부사), too much(×many), 가주어 it·진주어 to, help us grow
+- 해석은 새로 작성. 문제 형식(주제 ②)은 hide_answer 라 인쇄 안 됨.
+- 검수: `_xcheck-EX.mjs EX2` 10문장 914자 오류 0 · `verify.mjs EX2` 오류 0 · overflow 0 · SMask 0 ·
+  PyMuPDF 대조 분석지 전 문장 2회 · 암기장 전 문장 1회
+- 삽화 미반영(placeholder). 프롬프트는 `_author-EX2.mjs` 의 `prompt`. 이미지를 `dist/EX2/1.png` 로 받으면 가로 2000px 로 줄여
+  `dist/EX2/assets/illust-1.png` 에 넣고 build → pdf → combine 재실행.
+
+```bash
+cd mock-exam-analysis; D=_oneoff-봉영여중2-추가지문
+(cd $D && node _gen-textbook-EX.mjs EX2 && node _author-EX2.mjs && node verify.mjs EX2 && node _xcheck-EX.mjs EX2)
+node builder/build.mjs "$D/data/EX2" "$D/dist/EX2" --styles="$D/styles/analysis.css"
+node builder/check-overflow.mjs "$D/dist/EX2/1.html"; node builder/pdf.mjs "$D/dist/EX2"
+node $D/combine.mjs EX2 && node $D/build-memorize.mjs EX2
+```

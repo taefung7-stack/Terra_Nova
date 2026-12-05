@@ -18,6 +18,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SOURCE as SOURCE_EX } from './_SOURCE-EX.js';
+import { SOURCE as SOURCE_EX2 } from './_SOURCE-EX2.js';
 import { countSMasks, flatten } from '../builder/goodnotes-safe.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,6 +35,17 @@ const LESSONS = {
     coverSub: '추가지문 7 · 8 · 9 · 10<br>영상 스크립트 · Wenger Patagonian Expedition Race',
     docTitle: '봉영여중 2학년 영어B 기말 추가지문 본문분석 — Terra Nova',
     out: '봉영여중2_영어B_기말추가지문_본문분석.pdf',
+  },
+  /* 2026-12-05 추가 — 2학년 2학기 기말고사 추가 독해 자료 1 (프린트 1장, 지문 1편) */
+  EX2: {
+    source: SOURCE_EX2,
+    lessonNo: 0,
+    splitFulltextByChapter: true,
+    coverTitle: '봉영여중 2학년<br>2학기 기말 추가 독해 자료',
+    titleEn: 'Frictionmaxxing',
+    coverSub: '추가 독해 자료 1<br>Frictionmaxxing',
+    docTitle: '봉영여중 2학년 2학기 기말 추가 독해 자료 1 본문분석 — Terra Nova',
+    out: '봉영여중2_기말추가독해1_Frictionmaxxing_본문분석.pdf',
   },
 };
 
