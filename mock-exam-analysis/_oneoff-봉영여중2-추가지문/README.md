@@ -143,7 +143,7 @@ cp "$D/dist/EXV/variant-book.pdf" "$D/dist/EXV/봉영여중2_영어B_기말추�
 - 해석은 새로 작성. 문제 형식(주제 ②)은 hide_answer 라 인쇄 안 됨.
 - 검수: `_xcheck-EX.mjs EX2` 10문장 914자 오류 0 · `verify.mjs EX2` 오류 0 · overflow 0 · SMask 0 ·
   PyMuPDF 대조 분석지 전 문장 2회 · 암기장 전 문장 1회
-- 삽화 미반영(placeholder). 프롬프트는 `_author-EX2.mjs` 의 `prompt`. 이미지를 `dist/EX2/1.png` 로 받으면 가로 2000px 로 줄여
+- 삽화 2026-12-05 반영: 원본 `dist/EX/1.png`(3952×1232, git 추적 안 함) → 가로 2000px `dist/EX2/assets/illust-1.png`. placeholder 0 · overflow 0.
   `dist/EX2/assets/illust-1.png` 에 넣고 build → pdf → combine 재실행.
 
 ```bash
