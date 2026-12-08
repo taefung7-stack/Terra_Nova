@@ -844,3 +844,33 @@ node builder/goodnotes-safe.mjs "$D/dist/PP/신목고2-2기말_세계문화_Pass
 원본 6장(3952×1232, `dist/PP/{N}.png`, 로컬 보관·gitignore)을 2200px 폭 JPEG `dist/PP/assets/illust-{N}.jpg` 로 줄여 넣고 pdf → combine → 평탄화.
 합본 INTRO 면 3·10·17·24·29·35쪽에 이미지, placeholder 0, overflow 0, `_xcheck-PP --pdf` 오류 0. 콘택트시트로 지문 대응 확인.
 합본 약 2.6MB(평탄화 전 8.8MB). 1번(비행기 창가) 오른쪽 끝에 손 일부가 살짝 보인다 — 인쇄상 경미해 그대로 둠.
+
+---
+
+# 기말 WI · TS · PP — 변형문제 (2026-12-08)
+
+세 지문(WI 6 · TS 7 · PP 6 = 19챕터)의 변형문제를 WE 와 같은 형식으로 만들었다. 챕터마다 객관식 11유형
+(주제·요지·제목·함의·어법·어휘·빈칸·무관·순서·삽입·요약) + 서술형 6(배열·조건 영작·빈칸 완성·해석·요약문 단어·주제문 영작).
+
+| 산출물 | 페이지 | 파일 |
+|--------|--------|------|
+| WI 변형 합본 | 57p | `dist/WE/신목고2-2기말_세계문화_CultureInIdioms_변형문제_합본.pdf` (WI 정책대로 완성 PDF 는 dist/WE) |
+| TS 변형 합본 | 71p | `dist/TS/신목고2-2기말_세계문화_BeautifulTrainStations_변형문제_합본.pdf` |
+| PP 변형 합본 | 56p | `dist/PP/신목고2-2기말_세계문화_Passports_변형문제_합본.pdf` |
+
+- 저작은 **스펙 → 공용 생성기**: `_spec-{WI,TS,PP}/variant.mjs` → `node _author-variant.mjs <UNIT>` → `data/<UNIT>/N-variant.json`.
+  **JSON 직접 수정 금지.** 생성기(`_author-variant.mjs`)는 WE 생성기의 변형 부분을 유닛 공용으로 떼어 낸 것이고,
+  정답 배치(POS 표, 유닛별로 시작점 이동)·요약문 `options[].no` 위치 부여·밑줄/빈칸/함의 대상의 문장 내 존재·조건 영작 단어 수·
+  빈칸 완성 빈칸 수 = 정답 수·요약문 서술형 정답의 본문 등장·해석 문항 영문 = 원문을 오류로 막는다.
+- 정답 분포(19챕터 × 11유형 = 209문항): ① 37 · ② 44 · ③ 46 · ④ 42 · ⑤ 40.
+- 검증: `verify-variant` 3유닛 오류 0 / `_measure-clip` 잘림 0 / `_measure-pages` 넘침 0 / `goodnotes-safe --check` 3개 OK.
+  육안: Māori·Hergé·São·Colaço 글리프 정상(PP 의 ā 는 본문분석과 같이 텍스트 레이어에서만 U+0000).
+
+```bash
+cd mock-exam-analysis
+D=_oneoff-신목고-세계문학
+for U in WI TS PP; do (cd $D && node _author-variant.mjs $U && node verify-variant.mjs $U)
+  node builder/build-variant.mjs "$D/data/$U" "$D/dist/$U" --styles="$D/styles/variant.css" --shared-writing-passage
+  node $D/_measure-clip.mjs "$D/dist/$U/variant-book.html"; node $D/_measure-pages.mjs "$D/dist/$U/variant-book.html"
+  node $D/render-variant-pdf.mjs "$D/dist/$U/variant-book.html"; node $D/combine-variant.mjs $U; done
+```

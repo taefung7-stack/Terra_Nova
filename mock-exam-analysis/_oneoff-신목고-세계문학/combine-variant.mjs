@@ -42,6 +42,28 @@ const LESSONS = {
     docTitle: '신목고 2-2 기말 · 세계문화 World Englishes 변형문제 합본 — Terra Nova',
     out: '신목고2-2기말_세계문화_WorldEnglishes_변형문제_합본.pdf',
   },
+  /* WI 완성 PDF 는 본문분석과 같이 dist/WE 에 둔다(README 「기말 WI」 정책) */
+  WI: {
+    titleEn: 'Culture in Idioms',
+    coverTitle: '기말고사 대비',
+    coverSub: '신목고 2-2 기말 · 세계문화<br>Culture in Idioms (Language: Insights into Diversity)',
+    docTitle: '신목고 2-2 기말 · 세계문화 Culture in Idioms 변형문제 합본 — Terra Nova',
+    out: '../WE/신목고2-2기말_세계문화_CultureInIdioms_변형문제_합본.pdf',
+  },
+  TS: {
+    titleEn: 'Beautiful Train Stations',
+    coverTitle: '기말고사 대비',
+    coverSub: '신목고 2-2 기말 · 세계문화<br>Beautiful Train Stations (Travel: In Search of the Unseen)',
+    docTitle: '신목고 2-2 기말 · 세계문화 Beautiful Train Stations 변형문제 합본 — Terra Nova',
+    out: '신목고2-2기말_세계문화_BeautifulTrainStations_변형문제_합본.pdf',
+  },
+  PP: {
+    titleEn: 'Passports Open Windows to Cultures',
+    coverTitle: '기말고사 대비',
+    coverSub: '신목고 2-2 기말 · 세계문화<br>Passports Open Windows to Cultures (Travel: In Search of the Unseen)',
+    docTitle: '신목고 2-2 기말 · 세계문화 Passports 변형문제 합본 — Terra Nova',
+    out: '신목고2-2기말_세계문화_Passports_변형문제_합본.pdf',
+  },
 };
 
 const lessonId = (process.argv[2] || 'U1').toUpperCase();
