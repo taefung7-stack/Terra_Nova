@@ -86,7 +86,7 @@ export const VARIANTS = {
         'These changes not only enhance security features to prevent forgery but also provide a better means for countries to showcase their unique cultures.',
       ],
       a: 2,
-      ex: '③에서 갑자기 문화유산과 문화 대사가 나오려면 그 앞에 여권이 문화를 보여 주는 예술품이라는 내용이 있어야 하므로, 법적 문서로서의 기능 뒤인 ②에 들어가야 한다.',
+      ex: '문화유산·문화 대사를 말하는 문장(It can help you feel proud …)이 나오려면 그 앞에 여권이 문화를 보여 주는 예술품이라는 내용이 있어야 하므로, 입국 문서로서의 기능 뒤인 ②에 들어가야 한다.',
       dx: '① 자리는 여권의 기본 기능(입국)이 나오기 전이고, ③ 이후는 이미 문화 이야기가 시작된 뒤라 예술품이라는 소개가 늦다.',
     },
     summary: {
@@ -146,9 +146,9 @@ export const VARIANTS = {
       dx: '① 사역동사 make + 목적어 + 형용사 보어로 옳다. ③ "출판되다"의 자동사 came out 으로 옳다. ④ 스머프가 배낭을 "메고 있는" 능동의 현재분사로 옳다. ⑤ 캐릭터가 "그려진" 수동태로 옳다.',
     },
     vocab: {
-      edits: [[3, 'fifteen years before', 'fifteen years after']],
-      ul: [[0, 'famous', true], [1, 'excited', true], [3, 'after', false, 'before'], [6, 'clearly', true], [7, 'proud', true]],
-      ex: '③ 만화책은 1954년에 나왔고 암스트롱의 달 착륙은 1969년이므로, 만화가 "15년 전(before)"에 달 여행을 그린 것이다. after 는 연도와 맞지 않는다.',
+      edits: [[5, 'only in silhouette', 'only in bright colors']],
+      ul: [[0, 'famous', true], [1, 'excited', true], [5, 'bright colors', false, 'silhouette'], [6, 'clearly', true], [7, 'proud', true]],
+      ex: '③ 도장이 잘 읽히도록 캐릭터를 눈에 띄지 않게 그렸고, 다음 문장이 however 로 "자외선 아래에서는 또렷이 보인다"고 대조하므로 평소에는 윤곽만 보이는 silhouette(실루엣)이어야 한다. bright colors(밝은 색)는 대조가 성립하지 않는다.',
       dx: '① 만화 캐릭터로 "유명한"으로 옳다. ② 여행에 "설레게"로 옳다. ④ 자외선 아래에서 "또렷이" 보인다로 옳다. ⑤ 여권을 보여 주는 것이 "자랑스럽다"로 옳다.',
     },
     blank: {
@@ -184,14 +184,14 @@ export const VARIANTS = {
     insert: {
       s: 'However, when the pages are exposed to ultraviolet light, the characters and other interesting details become clearly visible.',
       seg: [
-        'For instance, on the page opposite the photo ID is a drawing of the rocket that allowed the fearless boy reporter Tintin to visit the moon.',
+        'Belgium is a country known for its cartoon characters, such as the Smurfs, Tintin, and other comic-strip heroes. The passport pages showcase these characters and trigger the joy of traveling. For instance, on the page opposite the photo ID is a drawing of the rocket that allowed the fearless boy reporter Tintin to visit the moon.',
         'Hergé\'s comic book containing the drawing was published in 1954, 15 years before Neil Armstrong walked on the moon.',
         'Another page features a Smurf with a backpack and maps, gazing at a globe.',
         'To ensure that travel stamps are legible, the cartoon characters are depicted in silhouette.',
         'Belgian travelers take pride in presenting their passports at immigration.',
       ],
       a: 4,
-      ex: '주어진 문장의 However 는 캐릭터가 실루엣으로만 그려졌다는 ④와 대조되어 "그러나 자외선 아래에서는 또렷이 보인다"는 뜻이 되므로 ④에 들어가야 한다.',
+      ex: '주어진 문장의 However 는 캐릭터가 실루엣으로만 그려졌다는 바로 앞 문장과 대조되어 "그러나 자외선 아래에서는 또렷이 보인다"는 뜻이 되므로 ④에 들어가야 한다.',
       dx: '①~③ 자리에는 However 가 뒤집을 "실루엣" 이야기가 아직 없고, ⑤ 뒤는 여행자의 자부심으로 넘어간 뒤라 어색하다.',
     },
     summary: {
@@ -288,14 +288,14 @@ export const VARIANTS = {
     insert: {
       s: 'It is fascinating to note that under ultraviolet light, the sun magically transforms into the moon.',
       seg: [
-        'The navy blue color reminds us of the Mediterranean Sea, which surrounds the country.',
+        'Lebanon\'s passport features a cedar tree on its front cover, symbolizing eternity, happiness, and prosperity. The navy blue color reminds us of the Mediterranean Sea, which surrounds the country.',
         'In this country, cedar trees used to grow tall across Mount Lebanon, which explains why the cedar tree is also present on the country\'s flag.',
         'The inner portion of the passport is made up of 48 unique pages, each displaying the sun in a different setting or location.',
         'This remarkable feature showcases Lebanese people\'s deep love for astronomy and navigation.',
         'It reminds Lebanese of the rich history of the Phoenicians, who were renowned explorers, traders, and sailors.',
       ],
       a: 3,
-      ex: '주어진 문장의 the sun 은 ③에서 처음 나온 페이지 속 태양을 받고, ④의 This remarkable feature 는 태양이 달로 바뀌는 특징을 가리키므로 ③에 들어가야 한다.',
+      ex: '주어진 문장의 the sun 은 48쪽 페이지마다 그려진 태양을 받고, 뒤 문장의 This remarkable feature 는 태양이 달로 바뀌는 특징을 가리키므로 ③에 들어가야 한다.',
       dx: '①② 자리에는 the sun 이 아직 나오지 않았고, ④⑤ 자리에 넣으면 This remarkable feature 가 가리킬 대상이 앞에 없게 된다.',
     },
     summary: {
@@ -388,17 +388,17 @@ export const VARIANTS = {
       dx: '(C)의 also 와 (A)의 Moreover 는 첫 번째 예(B) 뒤에 차례로 덧붙는 말이고, (A)의 마지막 문장은 전체를 정리하는 결론이다.',
     },
     insert: {
-      s: 'By flipping through the pages of the Indonesian passport, you can dive into the wonders and mysteries of a nation that has over 17,000 islands.',
+      s: 'The passport also features the art of "wayang," a traditional Indonesian puppet play performed using shadows.',
       seg: [
         'Indonesia\'s passport offers something unique.',
         'It showcases the country\'s natural splendor, including the extraordinary crater lakes near the active volcano of Mt. Kelimutu, each with its own mysterious colors.',
-        'The passport also features the art of "wayang," a traditional Indonesian puppet play performed using shadows.',
         'Moreover, it highlights the Komodo dragon, a distinctive animal found only in Indonesia.',
-        'Each of these images was carefully chosen to show what makes the country special.',
+        'By flipping through the pages of the Indonesian passport, you can dive into the wonders and mysteries of a nation that has over 17,000 islands.',
+        'So, the next time you see one, why not take a closer look?',
       ],
-      a: 5,
-      ex: '주어진 문장은 여권에 담긴 자연(분화구 호수)과 전통(와양)과 동물(코모도왕도마뱀)을 모두 아우르는 결론이므로, 예시가 모두 나온 뒤인 ⑤에 들어가야 한다.',
-      dx: '①~④ 자리에 넣으면 결론 뒤에 다시 예시가 이어지고, ④의 Moreover 가 결론 다음에 붙어 흐름이 어색해진다.',
+      a: 2,
+      ex: '주어진 문장의 also 는 첫 번째 볼거리(분화구 호수) 뒤에 두 번째를 보태고, 코모도왕도마뱀 문장의 Moreover 는 그 뒤에 세 번째를 더하므로 ②에 들어가야 한다.',
+      dx: '① 자리는 볼거리가 하나도 나오기 전이라 also 가 성립하지 않고, ③ 자리는 Moreover 로 마지막 예를 더한 뒤라 순서가 어긋나며, ④⑤ 자리는 결론과 권유 뒤라 늦다.',
     },
     summary: {
       tpl: 'Indonesia\'s passport showcases the country\'s natural __(A)__, such as crater lakes and the Komodo dragon, as well as __(B)__ arts like wayang.',
@@ -499,7 +499,7 @@ export const VARIANTS = {
         'Most importantly, the passport symbolizes the harmonious coexistence of European settlers and the indigenous Māori in New Zealand, sending a powerful message to the world.',
       ],
       a: 1,
-      ex: '주어진 문장의 this 는 ①의 national identity and pride 를 가리키므로 ① 바로 뒤에 들어가야 한다.',
+      ex: '주어진 문장의 this 는 첫 문장의 national identity and pride 를 가리키므로 ① 바로 뒤에 들어가야 한다.',
       dx: '② 이후에 넣으면 this 가 가리킬 정체성·자부심과 멀어지고, 표지·안쪽 페이지 설명 사이에 언어 이야기가 끼어들어 흐름이 끊긴다.',
     },
     summary: {
@@ -594,14 +594,14 @@ export const VARIANTS = {
       s: 'When you engage with people from different countries, it is worthwhile to show curiosity about the traditional and cultural elements present in their passports and listen to their stories.',
       seg: [
         'Indeed, as you have witnessed, a passport represents the cultural identity of its holders.',
-        'Each passport tells a story about where its holder comes from.',
-        'Learning to read these stories is like opening a small window into another culture.',
+        'The designs on its pages reflect the history, nature, and values of a nation.',
+        'In this sense, every passport is a small record of a country\'s culture.',
         'This can open up new destinations you may wish to explore and also provide an opportunity to share the significance of your own culture with new acquaintances.',
         'In a world where travel is more common than ever, the humble passport can promote cross-cultural exchange, understanding, and harmony.',
       ],
       a: 3,
-      ex: '④의 This 가 가리킬 행동(다른 나라 사람의 여권에 호기심을 보이고 이야기를 듣는 것)이 필요하므로 주어진 문장은 ③에 들어가야 한다.',
-      dx: '①② 자리에 넣으면 여권이 이야기를 담고 있다는 설명이 권유 뒤로 밀리고, ④⑤ 자리는 This 가 가리킬 대상이 이미 필요한 뒤라 늦다.',
+      ex: 'This can open up new destinations … 의 This 는 "다른 나라 사람의 여권에 호기심을 보이고 이야기를 듣는 것"을 가리켜야 하므로, 주어진 문장은 그 바로 앞인 ③에 들어가야 한다.',
+      dx: '①② 자리에 넣으면 This 가 "여권은 문화의 기록"이라는 진술을 가리키게 되어 "새 목적지를 열어 준다"와 맞지 않고, ④⑤ 자리는 This 문장 뒤라 가리킬 대상이 늦게 나온다.',
     },
     summary: {
       tpl: 'Since a passport represents its holder\'s cultural __(A)__, showing curiosity about other people\'s passports can promote cross-cultural __(B)__.',
@@ -611,7 +611,7 @@ export const VARIANTS = {
     },
     writing: [
       { t: 'word_order', ko: '여권은 소지자의 문화적 정체성을 나타낸다.', ans: 'A passport represents the cultural identity of its holders.', ex: 'represent 는 "나타내다, 대표하다"이다.' },
-      { t: 'conditioned_write', ko: '다른 나라 사람들의 여권에 호기심을 보이는 것은 가치 있다.', cond: ['가주어 it 을 쓸 것', 'worthwhile 을 쓸 것'], words: 10, ans: 'It is worthwhile to show curiosity about other people\'s passports.', ex: '가주어 It + is worthwhile + 진주어 to부정사 구문이다.' },
+      { t: 'conditioned_write', ko: '다른 사람들의 여권에 호기심을 보이는 것은 가치 있다.', cond: ['가주어 it 을 쓸 것', 'worthwhile 을 쓸 것'], words: 10, ans: 'It is worthwhile to show curiosity about other people\'s passports.', ex: '가주어 It + is worthwhile + 진주어 to부정사 구문이다.' },
       { t: 'fill_blank', ko: '여행이 그 어느 때보다 흔한 세상에서, 소박한 여권은 화합을 촉진할 수 있다.', ctx: 'In a world ______ travel is more common ______ ever, the humble passport can promote harmony.', ans: 'where, than', ex: '선행사 a world 를 받는 관계부사 where, 비교급 + than ever 는 "그 어느 때보다"이다.' },
       { t: 'translate_ko', en: 'This can open up new destinations you may wish to explore and also provide an opportunity to share the significance of your own culture with new acquaintances.', ans: '이것은 당신이 탐험하고 싶을지도 모를 새로운 목적지를 열어 주고, 또한 새로 알게 된 사람들과 당신 자신의 문화의 의미를 나눌 기회를 제공할 수 있다.', ex: 'destinations 뒤에 목적격 관계대명사가 생략되었고, open up 과 provide 가 can 에 병렬로 연결된다.' },
       { t: 'summary_word', sum: 'In a world where travel is more common than ever, the __(A)__ passport can promote cross-cultural exchange, understanding, and __(B)__.', a: 'humble', b: 'harmony', ex: '본문 마지막 문장은 the humble passport 가 cross-cultural exchange, understanding, and harmony 를 촉진할 수 있다고 했다.' },

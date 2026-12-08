@@ -65,13 +65,13 @@ export const VARIANTS = {
     order: {
       given: 'Train travel is not only convenient and comfortable, but also provides opportunities to experience some of the world\'s greatest wonders.',
       blocks: {
-        A: 'It is no surprise some of the world\'s stunning monuments of history and architecture are these transport hubs.',
+        A: 'Located in the center of city life, train stations usually have great cultural, historical, and social significance.',
         B: 'Some of these wonders that one may see are the actual train stations themselves.',
-        C: 'Located in the center of city life, train stations usually have great cultural, historical, and social significance.',
+        C: 'It is no surprise some of the world\'s stunning monuments of history and architecture are these transport hubs. Here are five of the most incredibly iconic train stations from around the globe—worth visiting even when you are not catching a train.',
       },
-      ans: 'B-C-A',
-      ex: '경이를 볼 기회를 말한 주어진 문장 뒤에 (B) these wonders 로 그 경이가 역 자체임을, (C) 역이 지닌 큰 의미를, (A) 그러니 역이 기념물인 것은 놀랍지 않다는 결론이 이어지므로 {A}이다.',
-      dx: '(B)의 these wonders 는 주어진 문장의 wonders 를 바로 받아야 하고, (A)의 It is no surprise 는 역의 의미를 말한 (C)가 근거로 먼저 나와야 한다.',
+      ans: 'B-A-C',
+      ex: '경이를 볼 기회를 말한 주어진 문장 뒤에 (B) these wonders 로 그 경이가 역 자체임을, (A) 역이 지닌 큰 의미를, (C) 그러니 역이 기념물인 것은 놀랍지 않다는 결론과 소개할 다섯 역이 이어지므로 {A}이다.',
+      dx: '(B)의 these wonders 는 주어진 문장의 wonders 를 바로 받아야 하고, (C)의 It is no surprise 는 역의 의미를 말한 (A)가 근거로 먼저 나와야 하며, Here are five … 는 본론을 여는 말이라 맨 끝에 온다.',
     },
     insert: {
       s: 'Some of these wonders that one may see are the actual train stations themselves.',
@@ -83,7 +83,7 @@ export const VARIANTS = {
         'Each of them tells its own story through its walls, ceilings, and statues.',
       ],
       a: 1,
-      ex: '주어진 문장의 these wonders 는 ①의 the world\'s greatest wonders 를 받고, ②부터 역 이야기가 본격적으로 시작되므로 ①에 들어가야 한다.',
+      ex: '주어진 문장의 these wonders 는 첫 문장의 the world\'s greatest wonders 를 받고, ②부터 역 이야기가 본격적으로 시작되므로 ①에 들어가야 한다.',
       dx: '② 이후에 넣으면 these wonders 가 가리킬 대상과 멀어지고, 역이 경이라는 연결 없이 갑자기 역의 의미가 나오게 된다.',
     },
     summary: {
@@ -98,7 +98,7 @@ export const VARIANTS = {
       { t: 'fill_blank', ko: '그 역들은 기차를 타지 않을 때에도 방문할 가치가 있다.', ctx: 'The stations are ______ ______ even when you are not catching a train.', ans: 'worth visiting', ex: 'be worth -ing 는 "~할 가치가 있다"이다.' },
       { t: 'translate_ko', en: 'Located in the center of city life, train stations usually have great cultural, historical, and social significance.', ans: '도시 생활의 중심에 위치해 있어서, 기차역은 대개 큰 문화적, 역사적, 사회적 의미를 지닌다.', ex: 'Located ~ 는 수동의 분사구문(= Because they are located ~)이다.' },
       { t: 'summary_word', sum: 'Train stations are located in the center of city life, and some of them are stunning __(A)__ of history and __(B)__.', a: 'monuments', b: 'architecture', ex: '본문은 일부 기차역이 the world\'s stunning monuments of history and architecture 라고 했다.' },
-      { t: 'topic_write', ko: '기차역 그 자체가 세계의 경이로운 것 중 하나가 될 수 있다.', cond: ['재귀대명사를 강조 용법으로 쓸 것', 'one of 를 쓸 것'], ans: 'Train stations themselves can be one of the world\'s wonders.', ex: '재귀대명사 themselves 를 주어 바로 뒤에 두어 강조한다.' },
+      { t: 'topic_write', ko: '기차역 그 자체가 세계의 경이로운 것 중 하나가 될 수 있다.', cond: ['재귀대명사를 강조 용법으로 쓸 것', 'one of 를 쓸 것'], ans: 'A train station itself can be one of the world\'s wonders.', ex: '재귀대명사 itself 를 주어 바로 뒤에 두어 강조한다. one of + 복수명사(wonders)이고, 주어는 단수 A train station 이다.' },
     ],
   },
 
@@ -108,7 +108,7 @@ export const VARIANTS = {
       'Helsinki Central Railway Station has been serving train passengers since 1919.',
       'With granite walls, a clock tower, and grand statues holding lanterns beside the main entrance, it is considered one of the most beautiful stations in the world.',
       'Its design was inspired by Finnish fairy tales and literature.',
-      'This well-known landmark is also the busiest building in Finland and a popular meeting place.',
+      'This well-known Finnish landmark is also the busiest building in the country and a popular meeting place.',
       'Interestingly, the station has a private waiting lounge that only the President of Finland and his or her official guests can use.',
     ],
     theme: {
@@ -147,8 +147,8 @@ export const VARIANTS = {
     blank: {
       si: 2, t: 'Finnish fairy tales and literature',
       c: ['Finnish fairy tales and literature', 'modern Japanese buildings', 'ancient Roman temples', 'the latest train technology', 'popular American movies'],
-      ex: '핀란드의 대표 명소로서 디자인의 바탕도 핀란드의 문화에서 왔으며, 원문도 핀란드 동화와 문학을 바탕으로 했다고 하므로 {A}이다.',
-      dx: ['일본 건축은 근거가 없다.', '로마 신전은 언급되지 않는다.', '최신 기술은 1919년 역과 맞지 않는다.', '미국 영화는 관계없다.'],
+      ex: '바로 다음 문장이 이 역을 "널리 알려진 핀란드의(Finnish) 명소"라고 부르므로, 디자인의 바탕도 핀란드의 문화인 {A}가 알맞다.',
+      dx: ['일본 건축은 핀란드 명소라는 흐름과 맞지 않는다.', '로마 신전은 언급되지 않는다.', '최신 기술은 1919년 역과 맞지 않는다.', '미국 영화는 핀란드와 관계없다.'],
     },
     irrelevant: {
       intro: 'Helsinki Central Railway Station has served train passengers since 1919.',
@@ -178,14 +178,14 @@ export const VARIANTS = {
       s: 'This widely recognized Finnish landmark is also the busiest building in the entire country and an iconic meeting place.',
       seg: [
         'Helsinki Central Railway Station has served train passengers since 1919.',
-        'With its granite walls, clock tower, and magnificent statues holding lanterns on both sides of the main entrance, the building is regarded as one of the most beautiful railway stations in the world.',
-        'Its design was based on Finnish fairy tales and literature.',
+        'With its granite walls, clock tower, and magnificent statues holding lanterns on both sides of the main entrance, the building is regarded as one of the most beautiful railway stations in the world. Its design was based on Finnish fairy tales and literature.',
         'Interestingly, the station has a completely private waiting lounge reserved exclusively for the President of Finland and his or her official guests.',
-        'Many visitors also stop to take pictures of the statues before they leave.',
+        'Many visitors stop to take pictures of the statues before they leave.',
+        'For many travelers, it is the first thing they see when they arrive in Helsinki.',
       ],
-      a: 3,
-      ex: '주어진 문장의 This widely recognized Finnish landmark 는 핀란드 동화·문학에서 온 디자인까지 설명된 역을 받고, ④의 Interestingly 앞에 기본 정보가 끝나야 하므로 ③에 들어가야 한다.',
-      dx: '①② 자리는 디자인의 바탕(핀란드 동화)이 아직 나오지 않아 Finnish landmark 로 묶기 이르고, ④⑤ 자리는 흥미로운 덧붙임 뒤라 흐름이 어색하다.',
+      a: 2,
+      ex: '주어진 문장의 This widely recognized Finnish landmark 와 also 는 가장 아름다운 역이자 핀란드 동화·문학에서 온 디자인이라는 설명을 받아 특징을 하나 더 보태므로, 그 설명이 끝나고 Interestingly 로 흥미로운 덧붙임이 시작되기 전인 ②에 들어가야 한다.',
+      dx: '① 자리는 역의 모습이 아직 소개되지 않아 widely recognized landmark 로 부를 근거가 없고, ③ 이후는 흥미로운 덧붙임(대통령 대기실)과 방문객 이야기 뒤라 기본 정보가 끼어들기 어색하다.',
     },
     summary: {
       tpl: 'Helsinki Central Railway Station, whose design was based on Finnish __(A)__, is so beautiful and busy that it has become a national __(B)__.',
@@ -197,7 +197,7 @@ export const VARIANTS = {
       { t: 'word_order', ko: '그 역의 디자인은 핀란드 동화를 바탕으로 했다.', ans: 'Its design was based on Finnish fairy tales.', ex: 'be based on 은 "~을 바탕으로 하다"이다.' },
       { t: 'conditioned_write', ko: '헬싱키 중앙역은 1919년 이후로 기차 승객들에게 봉사해 왔다.', cond: ['현재완료를 쓸 것', 'since 를 쓸 것'], words: 10, ans: 'Helsinki Central Railway Station has served train passengers since 1919.', ex: '과거부터 지금까지의 계속이므로 현재완료 has served 와 since + 시점을 쓴다.' },
       { t: 'fill_blank', ko: '그 건물은 세계에서 가장 아름다운 철도역 중 하나로 여겨진다.', ctx: 'The building is ______ ______ one of the most beautiful railway stations in the world.', ans: 'regarded as', ex: 'regard A as B 의 수동태 A is regarded as B 이다.' },
-      { t: 'translate_ko', en: 'Interestingly, the station has a completely private waiting lounge reserved exclusively for the President of Finland and his or her official guests.', ans: '흥미롭게도, 그 역에는 핀란드 대통령과 그의 공식 손님들만을 위해 마련된 완전히 개인적인 대기실이 있다.', ex: 'reserved 이하는 lounge 를 꾸미는 과거분사구, exclusively for 는 "오로지 ~만을 위해"이다.' },
+      { t: 'translate_ko', en: 'Interestingly, the station has a completely private waiting lounge reserved exclusively for the President of Finland and his or her official guests.', ans: '흥미롭게도, 그 역에는 오로지 핀란드 대통령과 그 또는 그녀의 공식 손님들만을 위해 마련된, 완전히 비공개인 전용 대기실이 있다.', ex: 'reserved 이하는 lounge 를 꾸미는 과거분사구, exclusively for 는 "오로지 ~만을 위해"이다. private 은 "개인적인"이 아니라 "비공개의, 전용의"이다.' },
       { t: 'summary_word', sum: 'Helsinki Central is the __(A)__ building in Finland and has a waiting lounge reserved __(B)__ for the President.', a: 'busiest', b: 'exclusively', ex: '본문은 이 역을 the busiest building in the entire country 라 했고, 대기실은 reserved exclusively for the President 라고 했다.' },
       { t: 'topic_write', ko: '헬싱키 중앙역은 핀란드의 아름답고 유명한 랜드마크이다.', cond: ['형용사 두 개를 and 로 연결할 것'], ans: 'Helsinki Central Railway Station is a beautiful and famous landmark in Finland.', ex: '형용사 beautiful 과 famous 를 and 로 병렬하여 landmark 를 꾸민다.' },
     ],
@@ -281,13 +281,13 @@ export const VARIANTS = {
       seg: [
         'São Bento Station in central Porto, Portugal, was built in the early 20th century on the site of a former monastery.',
         'It certainly has a fine exterior, but it is the interior walls and ceilings that take your breath away.',
-        'They are covered with splendid tiles that depict Portugal\'s rich history of transportation as well as its historic battles, voyages, and landscapes.',
-        'Over 20,000 tin-glazed blue and white tiles were used to create these beautiful scenes.',
+        'They are covered with splendid tiles that depict Portugal\'s rich history of transportation as well as its historic battles, voyages, and landscapes. Over 20,000 tin-glazed blue and white tiles were used to create these beautiful scenes.',
         'It is a must-see attraction in Porto.',
+        'Visitors often spend more time looking at the walls than waiting for their trains.',
       ],
-      a: 4,
-      ex: '주어진 문장의 the masterpiece 는 2만 장 이상의 타일로 만든 장면을 가리키므로, 그 장면이 소개된 문장 뒤이자 결론 앞인 ④에 들어가야 한다.',
-      dx: '①~③ 자리는 타일 작품이 다 소개되기 전이라 the masterpiece 가 가리킬 대상이 불분명하고, ⑤는 결론 뒤라 어색하다.',
+      a: 3,
+      ex: '주어진 문장의 the masterpiece 는 2만 장 이상의 타일로 만든 장면을 가리키므로, 그 장면이 다 소개된 뒤이자 "꼭 봐야 할 명소"라는 결론 앞인 ③에 들어가야 한다.',
+      dx: '①② 자리는 타일 작품이 소개되기 전이라 the masterpiece 가 가리킬 대상이 없고, ④⑤는 결론과 방문객 이야기 뒤라 작품 제작 이야기가 늦다.',
     },
     summary: {
       tpl: 'The __(A)__ of São Bento Station is covered with over 20,000 tiles that show Portugal\'s rich __(B)__.',
@@ -315,7 +315,7 @@ export const VARIANTS = {
       'Just outside stands a huge stone statue of a woman with a book in one hand and a sword and shield in the other.',
       'Beside her is a large snake ready to strike.',
       'People in the area call her the "Snake Lady."',
-      'The statue is in fact a monument to the Mozambicans and Portuguese who died in World War I.',
+      'The statue is in fact a monument to those who died in World War I, both Mozambicans and Portuguese.',
       'The station is a remarkable mix of history, art, and culture.',
     ],
     theme: {
@@ -352,9 +352,9 @@ export const VARIANTS = {
       dx: '② "웅장한" 아치와 기둥으로 옳다. ③ "옛" 기관차로 옳다. ④ "거대한" 석상으로 옳다. ⑤ "놀라운" 조합으로 옳다.',
     },
     blank: {
-      si: 7, t: 'a monument to the Mozambicans and Portuguese who died in World War I',
-      c: ['a monument to the Mozambicans and Portuguese who died in World War I', 'a gift from a famous Victorian queen', 'a symbol of the city\'s snake farms', 'a statue of the station\'s first train driver', 'a decoration added to attract more tourists'],
-      ex: '칼과 방패를 든 여인 조각상이 "사실은(in fact)" 무엇인지 밝히는 자리이고, 원문은 그것이 제1차 세계 대전 전사자를 기리는 기념비라고 하므로 {A}이다.',
+      si: 7, t: 'a monument to those who died in World War I',
+      c: ['a monument to those who died in World War I', 'a gift sent by a famous Victorian queen', 'a symbol of the city\'s old snake farms', 'a statue of the station\'s very first driver', 'a decoration added only to attract tourists'],
+      ex: '칼과 방패를 든 여인 조각상이 "사실은(in fact)" 무엇인지 밝히는 자리이며, 뒤의 both Mozambicans and Portuguese 가 사람들을 가리키므로 그들을 기리는 기념비라는 {A}가 알맞다.',
       dx: ['빅토리아 여왕의 선물은 근거가 없다.', '뱀 농장은 관계없다.', '첫 기관사는 언급되지 않는다.', 'in fact 는 겉보기와 다른 진짜 의미를 밝히는 말이라 단순 장식과 맞지 않는다.'],
     },
     irrelevant: {
@@ -382,17 +382,17 @@ export const VARIANTS = {
       dx: '(B)의 The sculpture 는 (A)에서 조각상이 소개된 뒤에야 가리킬 수 있고, (B)의 마지막 문장은 전체를 정리하는 결론이라 맨 뒤에 와야 한다.',
     },
     insert: {
-      s: 'You can even walk around old locomotives near the entrance.',
+      s: 'Locals refer to her as the "Snake Lady."',
       seg: [
-        'Widely regarded as one of the most beautiful buildings in Africa, Maputo Central Railway Station comes from Portuguese colonial rule.',
-        'The gorgeous white and green building features grand arches and pillars in the Victorian style.',
         'The main station in Mozambique\'s capital also has a museum that regularly hosts big cultural events as well as permanent and temporary exhibitions.',
         'Just outside the station stands a massive stone statue of a woman holding a book in one hand and a sword and shield in the other.',
         'A huge striking snake is beside her.',
+        'The sculpture is actually a monument which honors those Mozambicans and Portuguese who died during World War I.',
+        'Maputo Central Railway Station is a remarkable blend of history, art, and cultural significance.',
       ],
-      a: 2,
-      ex: '주어진 문장의 even 은 건물 외관 감상에 더해 기관차까지 둘러볼 수 있다는 뜻이고, ③의 also has a museum 이 그 뒤에 볼거리를 하나 더 보태므로 ②에 들어가야 한다.',
-      dx: '① 자리는 건물 외관 설명이 끝나기 전이고, ③ 이후는 박물관·조각상으로 넘어간 뒤라 입구의 기관차 이야기가 끼어들기 어색하다.',
+      a: 3,
+      ex: '주어진 문장의 her 는 여인 조각상을, "Snake Lady" 라는 별명은 그 곁의 뱀을 전제로 하고, 다음 문장의 actually(사실은)는 그 별명과 달리 조각상의 진짜 의미를 밝히므로 뱀이 나온 뒤인 ③에 들어가야 한다.',
+      dx: '①② 자리는 뱀(또는 여인)이 아직 나오지 않아 별명의 근거가 없고, ④⑤ 자리는 actually 로 진짜 의미를 밝힌 뒤라 별명 소개가 늦다.',
     },
     summary: {
       tpl: 'Maputo Central Railway Station, built under Portuguese __(A)__ rule, features a statue called the "Snake Lady," which actually __(B)__ those who died in World War I.',
@@ -433,7 +433,7 @@ export const VARIANTS = {
     },
     title: {
       c: ['One Station, Two Nations, Three Names', 'The Queen Who Ruled India Alone', 'Tigers in the City', 'Building the World\'s Longest Railway', 'Why Mumbai Has No Trains'],
-      ex: '영국과 인도 두 나라가 어우러지고 이름이 세 번 쓰인 역을 다루므로 {A}가 제목으로 적절하다.',
+      ex: '영국과 인도 두 나라가 어우러지고 세 개의 이름을 가졌던 역을 다루므로 {A}가 제목으로 적절하다.',
       dx: ['여왕의 통치는 다루지 않는다.', '호랑이는 조각상일 뿐이다.', '가장 긴 철도는 언급되지 않는다.', '가장 붐비는 역이 있다고 했다.'],
     },
     implication: {
@@ -494,7 +494,7 @@ export const VARIANTS = {
         'Today, it serves as India\'s busiest railway station with over three million daily commuters.',
       ],
       a: 4,
-      ex: '주어진 문장의 both countries 는 ④의 the two nations(영국과 인도)를 받으므로, 두 나라의 양식과 상징이 소개된 ④ 뒤에 들어가야 한다.',
+      ex: '주어진 문장의 both countries 는 사자·호랑이 문장의 the two nations(영국과 인도)를 받으므로, 두 나라의 양식과 상징이 소개된 그 문장 뒤인 ④에 들어가야 한다.',
       dx: '①~③ 자리에는 both countries 가 가리킬 두 나라의 혼합이 아직 나오지 않았고, ⑤ 뒤는 오늘날의 이용객 이야기로 넘어간 뒤라 어색하다.',
     },
     summary: {
@@ -560,7 +560,7 @@ export const VARIANTS = {
     blank: {
       si: 1, t: 'a meeting place as much as a station',
       c: ['a meeting place as much as a station', 'a quiet place where no one gathers', 'a museum rather than a station', 'a station that only workers use', 'a shopping mall with no trains'],
-      ex: '크고 호화로우며 아름답게 설계되어 사람들이 모이는 곳이기도 하다는 흐름이고, 원문도 역인 만큼 만남의 장소라고 하므로 {A}이다.',
+      ex: '크고 호화로우며 아름답게 설계된 곳이고, 뒤에서 연간 2,600만 명이 찾는 명소라고 했으므로 역인 동시에 사람들이 모이는 곳이라는 {A}가 알맞다.',
       dx: ['연간 2,600만 명이 찾는 곳과 맞지 않는다.', '40개 이상의 승강장을 가진 역이다.', '직원만 쓴다는 근거가 없다.', '기차가 없다는 것은 사실과 반대이다.'],
     },
     irrelevant: {
@@ -598,7 +598,7 @@ export const VARIANTS = {
       ],
       a: 5,
       ex: '주어진 문장의 It is no wonder(당연하다)는 앞에서 나열한 모든 장점(규모·명성·승강장·영화·예술)을 근거로 한 결론이므로 맨 끝인 ⑤에 들어가야 한다.',
-      dx: '①~④ 자리에 넣으면 결론 뒤에 다시 장점이 나열되어 흐름이 끊기고, ⑤의 also famous for its own art 도 결론 뒤에 붙게 된다.',
+      dx: '①~④ 자리에 넣으면 결론 뒤에 다시 장점이 나열되어 흐름이 끊기고, 마지막 문장의 also famous for its own art(예술)도 결론 뒤에 붙게 된다.',
     },
     summary: {
       tpl: 'With its many __(A)__, famous art, and luxurious design, Grand Central attracts over 26 million __(B)__ every year.',
@@ -622,7 +622,7 @@ export const VARIANTS = {
       'When you plan your next trip, think about the wonderful experience of traveling by train.',
       'Sitting comfortably in your seat, you can enjoy constantly changing views of different civilizations and amazing landscapes.',
       'In addition, while you are waiting at a beautiful station, the harmony of architecture, technology, art, history, and culture can greatly enrich your experience.',
-      'A train trip, in other words, is a journey in which the stations themselves become part of the destination.',
+      'For your next journey, why not let the train be part of the adventure?',
     ],
     theme: {
       c: ['the reasons to consider traveling by train', 'the high cost of train tickets', 'how to sleep well on a train', 'the history of railway technology', 'the dangers of traveling alone'],
@@ -632,7 +632,7 @@ export const VARIANTS = {
     gist: {
       c: ['기차 여행은 창밖 풍경과 역의 문화까지 즐길 수 있는 풍요로운 경험이다.', '기차 여행은 비행기 여행보다 항상 빠르다.', '기차역에서는 오래 기다리지 않는 것이 좋다.', '기차 여행은 혼자 하는 것이 가장 좋다.', '여행을 계획할 때는 목적지만 생각해야 한다.'],
       ex: '좌석에서 다양한 풍경을 즐기고 역에서도 문화를 경험할 수 있으니 기차 여행을 고려하라는 것이 요지이므로 {A}이다.',
-      dx: ['속도 비교는 하지 않는다.', '역에서 기다리는 시간도 풍요로운 경험이라고 했다.', '동행 여부는 다루지 않는다.', '역 자체도 목적지의 일부라고 했다.'],
+      dx: ['속도 비교는 하지 않는다.', '역에서 기다리는 시간도 풍요로운 경험이라고 했다.', '동행 여부는 다루지 않는다.', '목적지만이 아니라 기차 여행의 경험 자체를 고려하라고 했다.'],
     },
     title: {
       c: ['Why Not Take the Train?', 'The World\'s Fastest Airplanes', 'How to Avoid Waiting at Stations', 'Staying Home Is the Best Trip', 'The End of Train Travel'],
@@ -640,27 +640,27 @@ export const VARIANTS = {
       dx: ['비행기는 다루지 않는다.', '기다리는 시간도 즐길 거리라고 했다.', '여행을 권하는 글이다.', '기차 여행이 끝난다는 말은 없다.'],
     },
     implication: {
-      u: 'the stations themselves become part of the destination',
-      c: ['Visiting the stations can be as meaningful as reaching the final place.', 'Trains often stop before reaching the destination.', 'Most people get lost in large stations.', 'Stations are usually built far from cities.', 'Travelers should stay at the station for the whole trip.'],
-      ex: '역 자체가 목적지의 일부가 된다는 것은 역에 머무는 경험도 도착지만큼 의미 있다는 뜻이므로 {A}이다.',
-      dx: ['도중 정차는 관계없다.', '길을 잃는다는 말은 없다.', '역은 도시 생활의 중심에 있다.', '여행 내내 역에 머물라는 뜻이 아니다.'],
+      u: 'the harmony of architecture, technology, art, history, and culture',
+      c: ['A station itself can offer a rich mix of cultural experiences.', 'Stations are usually too noisy to relax in.', 'Modern technology has replaced traditional art.', 'Travelers must study history before visiting stations.', 'Most stations look exactly the same.'],
+      ex: '역에서 건축·기술·예술·역사·문화가 조화를 이룬다는 것은 역 자체가 다양한 문화를 경험하게 해 준다는 뜻이므로 {A}이다.',
+      dx: ['소음은 언급되지 않는다.', '기술이 예술을 대체한 것이 아니라 조화를 이룬다고 했다.', '미리 공부해야 한다는 말은 없다.', '역마다 같다는 근거가 없다.'],
     },
     grammar: {
       edits: [[2, 'while you are waiting', 'during you are waiting']],
-      ul: [[0, 'think about', true], [1, 'Sitting', true], [2, 'during', false, 'while'], [2, 'can greatly enrich', true], [3, 'in which', true]],
+      ul: [[0, 'think about', true], [1, 'Sitting', true], [2, 'during', false, 'while'], [2, 'can greatly enrich', true], [3, 'let the train be', true]],
       ex: '③ 뒤에 주어와 동사(you are waiting)가 있는 절이 오므로 전치사 during 이 아니라 접속사 while 이 되어야 한다.',
-      dx: '① 명령문의 동사원형으로 옳다. ② 주절의 주어 you 가 "앉아 있는" 능동의 분사구문으로 옳다. ④ 조동사 + 부사 + 동사원형으로 옳다. ⑤ 선행사 a journey 를 받는 전치사 + 관계대명사로 옳다.',
+      dx: '① 명령문의 동사원형으로 옳다. ② 주절의 주어 you 가 "앉아 있는" 능동의 분사구문으로 옳다. ④ 조동사 + 부사 + 동사원형으로 옳다. ⑤ 사역동사 let + 목적어 + 동사원형(be)으로 옳다.',
     },
     vocab: {
       edits: [[1, 'constantly changing', 'never changing']],
-      ul: [[0, 'wonderful', true], [1, 'never', false, 'constantly'], [2, 'harmony', true], [2, 'enrich', true], [3, 'destination', true]],
+      ul: [[0, 'wonderful', true], [1, 'never', false, 'constantly'], [2, 'harmony', true], [2, 'enrich', true], [3, 'adventure', true]],
       ex: '② 서로 다른 문명과 놀라운 풍경을 즐길 수 있다고 했으므로 풍경은 "끊임없이(constantly)" 변해야 한다. never changing(전혀 변하지 않는)은 반대이다.',
-      dx: '① "멋진" 경험으로 옳다. ③ 여러 요소의 "조화"로 옳다. ④ 경험을 "풍요롭게 하다"로 옳다. ⑤ 여행의 "목적지"로 옳다.',
+      dx: '① "멋진" 경험으로 옳다. ③ 여러 요소의 "조화"로 옳다. ④ 경험을 "풍요롭게 하다"로 옳다. ⑤ 여행을 "모험"의 일부로 삼으라는 권유로 옳다.',
     },
     blank: {
       si: 1, t: 'constantly changing views of different civilizations and amazing landscapes',
       c: ['constantly changing views of different civilizations and amazing landscapes', 'the same view of a dark tunnel for hours', 'delicious meals cooked by famous chefs', 'quiet time to sleep without any noise', 'cheap tickets to every city in the world'],
-      ex: '좌석에 앉아서 즐길 수 있는 기차 여행의 매력은 창밖으로 펼쳐지는 다양한 풍경이고, 원문도 끊임없이 변하는 풍경이라 하므로 {A}이다.',
+      ex: '좌석에 편안히 앉아서 즐길 수 있고, 서로 다른 문명과 놀라운 풍경을 담은 것은 창밖으로 펼쳐지며 끊임없이 바뀌는 풍경이므로 {A}가 알맞다.',
       dx: ['어두운 터널은 "멋진 경험"과 맞지 않는다.', '음식은 언급되지 않는다.', '수면은 다루지 않는다.', '요금은 나오지 않는다.'],
     },
     irrelevant: {
@@ -697,7 +697,7 @@ export const VARIANTS = {
         'So why not let the train take you on your next adventure?',
       ],
       a: 1,
-      ex: '②의 Also 는 앞에 기차 여행의 매력이 하나 먼저 나와야 쓸 수 있으므로, 첫 번째 매력인 주어진 문장은 ①에 들어가야 한다.',
+      ex: '역에서의 경험을 말하는 Also 문장은 앞에 기차 여행의 매력이 하나 먼저 나와야 쓸 수 있으므로, 첫 번째 매력인 주어진 문장은 ①에 들어가야 한다.',
       dx: '② 이후에 넣으면 Also 가 덧붙일 첫 매력이 앞에 없게 되고, 역 이야기 사이에 좌석 풍경이 끼어들어 흐름이 끊긴다.',
     },
     summary: {

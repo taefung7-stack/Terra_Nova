@@ -51,7 +51,14 @@ function distractorText(dx, pos) {
   const nums = [1, 2, 3, 4, 5].filter(n => n !== pos);
   return dx.map((t, i) => `${CIRC[nums[i] - 1]} ${t}`).join(' ');
 }
-const fillA = (s, pos) => String(s).replace(/\{A\}/g, CIRC[pos - 1]);
+/* {A} + 조사 — ①(일)·③(삼)은 받침이 있어 이/을/은/과/으로(①은 ㄹ받침이라 로), ②④⑤는 가/를/는/와/로 */
+const JOSA = { 가: ['이', '가'], 이: ['이', '가'], 를: ['을', '를'], 을: ['을', '를'], 는: ['은', '는'], 은: ['은', '는'], 와: ['과', '와'], 과: ['과', '와'] };
+const fillA = (s, pos) => String(s).replace(/\{A\}(가|이(?![다며고])|를|을|는|은|와|과|으로|로)?/g, (_, j) => {
+  const c = CIRC[pos - 1]; const bat = pos === 1 || pos === 3;
+  if (!j) return c;
+  if (j === '로' || j === '으로') return c + (pos === 3 ? '으로' : '로');
+  return c + JOSA[j][bat ? 0 : 1];
+});
 
 function seededRng(seed) {
   let a = seed >>> 0;

@@ -192,7 +192,7 @@ export const VARIANTS = {
       ],
       a: 5,
       ex: '주어진 문장의 their meanings 와 secure·insecure, respectively 는 두 개의 물고기 관용구를 순서대로 받으므로 그것이 처음 나온 문장 뒤인 ⑤에 들어가야 한다.',
-      dx: '①~④ 자리에는 their 가 가리킬 두 관용구가 아직 없고, just as easily 가 비교할 악어의 예도 ③ 이전에는 끝나지 않았다.',
+      dx: '①~④ 자리에는 their 가 가리킬 두 물고기 관용구가 아직 없고, ①~③ 자리에서는 just as easily 가 비교할 악어의 예도 아직 끝나지 않았다.',
     },
     summary: {
       tpl: 'Although animal idioms can be __(A)__ for language learners, some of them are easy to understand based on common __(B)__.',
@@ -203,7 +203,7 @@ export const VARIANTS = {
     writing: [
       { t: 'word_order', ko: '모든 동물 관련 관용구가 똑같이 어려운 것은 아니다.', ans: 'Not all animal-related idioms are equally challenging.', ex: 'not all 은 "모두 ~인 것은 아니다"라는 부분 부정이다.' },
       { t: 'conditioned_write', ko: '악어가 죽임을 당하기를 기다리고 있다면 어떤 기분이 들까?', cond: ['가정법 과거를 쓸 것', 'be waiting to be killed 를 쓸 것'], words: 12, ans: 'How would a crocodile feel if it were waiting to be killed?', ex: '현재 사실과 반대되는 상상이므로 가정법 과거(would + 동사원형 / if + 주어 + were)를 쓴다. 악어가 "죽임을 당하는" 것이므로 to be killed 이다.' },
-      { t: 'fill_blank', ko: '그런 서로 다른 인식은 인간의 언어에 분명히 반영되어 있다.', ctx: 'Such dissimilar perceptions ______ clearly ______ in human languages.', ans: 'are, mirrored', ex: '인식이 언어에 "반영되는" 것이므로 수동태 are mirrored 를 쓴다.' },
+      { t: 'fill_blank', ko: '그런 서로 다른 인식은 인간의 언어에 분명히 반영되어 있다.', ctx: 'Such dissimilar perceptions ______ clearly m______ in human languages.', ans: 'are, mirrored', ex: '인식이 언어에 "반영되는" 것이므로 수동태 are mirrored 를 쓴다(m 으로 시작하는 단어 = mirror "비추다, 반영하다").' },
       { t: 'translate_ko', en: 'Just like other idioms that can pose difficulty for language learners, animal idioms can also be a potential source of difficulty.', ans: '언어 학습자에게 어려움을 줄 수 있는 다른 관용구들과 마찬가지로, 동물 관용구 역시 잠재적인 어려움의 원인이 될 수 있다.', ex: 'Just like 는 "~와 마찬가지로", that 은 other idioms 를 꾸미는 주격 관계대명사, pose difficulty 는 "어려움을 주다"이다.' },
       { t: 'summary_word', sum: 'The idioms "to be like a fish in water" and "to be like a fish out of water" mean to feel __(A)__ and insecure, __(B)__.', a: 'secure', b: 'respectively', ex: '본문은 두 관용구의 뜻을 to feel secure and insecure, respectively 로 순서대로 짝지었다.' },
       { t: 'topic_write', ko: '어떤 동물 관용구는 상식으로 쉽게 이해될 수 있다.', cond: ['조동사 수동태(can be p.p.)를 쓸 것', 'common sense 를 쓸 것'], ans: 'Some animal idioms can be easily understood with common sense.', ex: '관용구가 "이해되는" 것이므로 can be understood 이고, 부사 easily 는 be 와 p.p. 사이에 둔다.' },
@@ -296,7 +296,7 @@ export const VARIANTS = {
       ],
       a: 2,
       ex: '주어진 문장은 첫 번째 예로 쥐를 꺼내는 도입이므로, 일반 진술이 끝나고 쥐 관용구가 처음 나오기 직전인 ②에 들어가야 한다.',
-      dx: '① 자리는 혼란의 이유가 나오기 전이고, ③ 이후는 쥐 관용구가 이미 소개된 뒤이며 ④의 Another example 은 첫 예가 있어야 성립한다.',
+      dx: '① 자리는 혼란의 이유가 나오기 전이고, ③ 자리는 쥐 관용구가 이미 소개된 뒤이며, ④⑤ 자리는 닭이라는 두 번째 예가 이미 시작된 뒤이다.',
     },
     summary: {
       tpl: 'Some animal idioms are hard to guess because the same animal can __(A)__ different ideas; a chicken suggests fear in the USA but a __(B)__ income in Egypt.',
@@ -352,10 +352,10 @@ export const VARIANTS = {
       dx: '① 목적을 나타내는 부사적 용법 to부정사로 옳다. ② 고집이 "표현되는" 수동태로 옳다. ③ 두 나라를 대조하는 접속사 while 로 옳다. ④ "착해 보이기 위해"라는 목적의 to부정사로 옳다.',
     },
     vocab: {
-      edits: [[2, 'another common human trait', 'another rare human trait']],
-      ul: [[0, 'different', true], [2, 'rare', false, 'common'], [3, 'forgetful', true], [4, 'hide', true], [4, 'kind', true]],
-      ex: '② 건망증은 여러 문화가 다양한 동물 은유로 표현할 만큼 "흔한(common)" 인간의 특성이므로 rare(드문)는 맞지 않는다.',
-      dx: '① 서로 "다른" 동물로 옳다. ③ "잘 잊어버리는" 사람으로 옳다. ④ 본모습을 "숨기다"로 옳다. ⑤ 착하거나 "친절해" 보이려고로 옳다.',
+      edits: [[4, 'hide their true selves', 'show their true selves']],
+      ul: [[0, 'different', true], [2, 'common', true], [3, 'forgetful', true], [4, 'show', false, 'hide'], [4, 'kind', true]],
+      ex: '④ 뒤 문장의 "머리에 고양이를 쓰다"·"양의 옷을 입은 늑대"는 본모습을 감추고 착한 척하는 사람이므로, 본모습을 "숨긴다(hide)"가 되어야 한다. show(드러내다)는 반대이다.',
+      dx: '① 서로 "다른" 동물로 옳다. ② 건망증은 "흔한" 인간의 특성으로 옳다. ③ "잘 잊어버리는" 사람으로 옳다. ⑤ 착하거나 "친절해" 보이려고로 옳다.',
     },
     blank: {
       si: 0, t: 'to express the same idea',
@@ -379,13 +379,13 @@ export const VARIANTS = {
     order: {
       given: 'In many cases, the same idea or quality is expressed using idioms containing different animals as well.',
       blocks: {
-        A: 'Forgetfulness, which is another common human trait, is portrayed using various animal metaphors in different cultures. In Spanish, "to have the memory of a fish" means that someone is forgetful, while "to have a bird\'s brain" conveys the same idea in the USA.',
-        B: 'Human beings sometimes disguise themselves to appear nice or kind. In Japan, "to wear a cat on one\'s head" means "to pretend to be nice with one\'s true self hidden," while in many Western cultures "a wolf in sheep\'s clothing" describes someone who has a friendly appearance, hiding their true harmful intentions.',
-        C: 'For instance, stubbornness is expressed by donkeys in German, mules in English, and cows in Korean.',
+        A: 'For instance, stubbornness is expressed by donkeys in German, mules in English, and cows in Korean. Forgetfulness, which is another common human trait, is portrayed using various animal metaphors in different cultures.',
+        B: 'In Spanish, "to have the memory of a fish" means that someone is forgetful, while "to have a bird\'s brain" conveys the same idea in the USA.',
+        C: 'Human beings sometimes disguise themselves to appear nice or kind. In Japan, "to wear a cat on one\'s head" means "to pretend to be nice with one\'s true self hidden," while in many Western cultures "a wolf in sheep\'s clothing" describes someone who has a friendly appearance, hiding their true harmful intentions.',
       },
-      ans: 'C-A-B',
-      ex: '주어진 문장 뒤에 (C) For instance 로 첫 예(고집), (A) another common human trait 로 두 번째 예(건망증), (B) 위장의 예가 이어지므로 {A}이다.',
-      dx: '(A)의 another 는 첫 번째 특성(고집)이 먼저 나와야 쓸 수 있고, (C)의 For instance 는 일반 진술인 주어진 문장 바로 뒤에 와야 한다.',
+      ans: 'A-B-C',
+      ex: '주어진 문장 뒤에 (A) For instance 로 고집의 예와 건망증 소개, (B) 건망증을 나타내는 물고기·새 관용구, (C) 새로운 특성인 위장의 예가 이어지므로 {A}이다.',
+      dx: '(A)의 For instance 는 일반 진술인 주어진 문장 바로 뒤에 와야 하고, (B)의 forgetful·the same idea 는 (A) 끝의 건망증 소개를 바로 받아야 한다.',
     },
     insert: {
       s: 'Human beings sometimes disguise themselves to appear nice or kind.',
@@ -483,11 +483,11 @@ export const VARIANTS = {
       blocks: {
         A: 'In Korea, on the other hand, a similar idea is expressed through the idiom "a dog-and-monkey relationship." The idiom describes a hostile relationship between two individuals, similar to the perceived hostility between dogs and monkeys in the natural world.',
         B: 'They often reflect the kind of relationship the animals maintain in the natural world. For example, Americans say "to play cat and mouse with someone" to mean \'to attempt to defeat someone by tricking that person for personal gain\'.',
-        C: 'Both animals also appear in German and Spanish idioms, symbolizing hostility between two people.',
+        C: 'Cats and mice also appear in German and Spanish idioms, symbolizing hostility between two people.',
       },
       ans: 'B-C-A',
       ex: '두 동물 관용구를 소개한 주어진 문장 뒤에 (B) 그 특징과 고양이·쥐의 예, (C) Both animals 로 같은 동물의 독일·스페인 관용구, (A) on the other hand 로 한국의 견원지간이 이어지므로 {A}이다.',
-      dx: '(C)의 Both animals 는 (B)에서 고양이와 쥐가 나온 뒤에야 가리킬 대상이 생기고, (A)의 a similar idea 는 (C)의 hostility 를 받는다.',
+      dx: '(C)의 also 는 (B)의 미국 고양이·쥐 관용구에 독일·스페인을 보태므로 (B) 바로 뒤에 와야 하고, (A)의 a similar idea 는 (C)의 hostility(적대감)를 받는다.',
     },
     insert: {
       s: 'They often reflect the kind of relationship the animals maintain in the natural world.',
@@ -500,7 +500,7 @@ export const VARIANTS = {
       ],
       a: 1,
       ex: '주어진 문장의 They 는 두 동물이 나오는 관용구(Some idioms)를 가리키고, 그 특징을 말한 뒤에 For example 로 예가 이어져야 하므로 ①에 들어가야 한다.',
-      dx: '②의 For example 앞에는 예시할 일반 진술이 필요하므로 ② 이후 자리는 모두 늦다.',
+      dx: 'For example 문장 앞에 예시할 일반 진술이 필요하므로 ②~⑤ 자리는 모두 늦다.',
     },
     summary: {
       tpl: 'Idioms with two animals, such as cats and mice or dogs and monkeys, often symbolize __(A)__ between two __(B)__, reflecting how the animals relate in nature.',
@@ -522,7 +522,7 @@ export const VARIANTS = {
     topic_ko: '관용구의 정확한 기원은 추적하기 거의 불가능하지만 흥미로운 추측이 있으며, 스웨덴 관용구 "얼음 위에 소가 없다"의 유래를 생각해 보자는 맺음말',
     P: [
       'You might be curious about how all these idioms were created.',
-      'In many cases, it is almost impossible to find and explain where they exactly came from.',
+      'In many cases, it is almost impossible to find and explain where exactly they came from.',
       'Still, there are some interesting ideas and guesses about their origins.',
       'Think of the Swedish idiom "there is no cow on the ice," for example.',
       'Can you guess why Swedish people use it when they want to tell someone to relax?',
@@ -555,14 +555,14 @@ export const VARIANTS = {
       dx: '① 관용구가 "만들어진" 수동태로 옳다. ③ 복수 주어 ideas and guesses 에 맞는 there are 로 옳다. ④ 명령문의 동사원형으로 옳다. ⑤ guess 의 목적어가 되는 간접의문문 why + 주어 + 동사로 옳다.',
     },
     vocab: {
-      edits: [[4, 'to relax', 'to panic']],
-      ul: [[0, 'curious', true], [1, 'impossible', true], [2, 'interesting', true], [4, 'guess', true], [4, 'panic', false, 'relax']],
-      ex: '⑤ "얼음 위에 소가 없다"는 걱정할 필요가 없다는 뜻이므로 상대에게 "긴장을 풀라(relax)"고 할 때 쓴다. panic(겁에 질리다)은 반대이다.',
-      dx: '① 어떻게 생겨났는지 "궁금한"으로 옳다. ② 기원을 찾기 거의 "불가능한"으로 옳다. ③ "흥미로운" 생각과 추측으로 옳다. ④ 이유를 "짐작하다"로 옳다.',
+      edits: [[1, 'almost impossible', 'quite easy']],
+      ul: [[0, 'curious', true], [1, 'quite easy', false, 'almost impossible'], [2, 'interesting', true], [4, 'guess', true], [4, 'relax', true]],
+      ex: '② 다음 문장이 Still(그래도) 흥미로운 생각과 추측은 있다고 양보하므로, 앞에서는 기원을 밝히기가 "거의 불가능하다(almost impossible)"고 해야 한다. quite easy(꽤 쉬운)라면 추측에 기댈 이유가 없다.',
+      dx: '① 어떻게 생겨났는지 "궁금한"으로 옳다. ③ "흥미로운" 생각과 추측으로 옳다. ④ 이유를 "짐작하다"로 옳다. ⑤ 걱정하지 말라는 관용구이므로 "긴장을 풀라"로 옳다.',
     },
     blank: {
-      si: 1, t: 'where they exactly came from',
-      c: ['where they exactly came from', 'how often people use them', 'which country has the most idioms', 'why learners find them boring', 'who teaches them in schools'],
+      si: 1, t: 'where exactly they came from',
+      c: ['where exactly they came from', 'how often people use them', 'which country has the most idioms', 'why learners find them boring', 'who teaches them in schools'],
       ex: '앞 문장에서 관용구가 어떻게 생겨났는지 궁금할 것이라 했고, 뒤에서 그 기원(origins)에 대한 추측이 있다고 했으므로 {A}가 알맞다.',
       dx: ['사용 빈도는 기원과 관계없다.', '나라별 관용구 수는 언급되지 않는다.', '학습자의 흥미는 다루지 않는다.', '가르치는 사람은 나오지 않는다.'],
     },
@@ -572,7 +572,7 @@ export const VARIANTS = {
         'In many cases, it is next to impossible to trace and explain their exact origins.',
         'Sweden is famous for its long, dark winters and beautiful northern lights.',
         'There are interesting ideas and guesses, though.',
-        'Some of them suggest that idioms came from farm life or from old stories.',
+        'Some of these guesses link certain idioms to farm life or to old folk tales.',
         'Why don\'t you try to figure out how the Swedish idiom "there is no cow on the ice" came to mean "there is no need to worry"?',
       ],
       a: 2,
@@ -595,12 +595,12 @@ export const VARIANTS = {
       seg: [
         'You may wonder how all these idioms came into being.',
         'In many cases, it is next to impossible to trace and explain their exact origins.',
-        'Many of them are so old that no written records of their beginnings remain.',
-        'Some say an idiom may have come from farm life, while others connect it to old stories.',
+        'Many idioms are so old that records of how they began may no longer exist.',
+        'Some people, for example, link certain idioms to farm life or to old folk tales.',
         'Why don\'t you try to figure out how the Swedish idiom "there is no cow on the ice" came to mean "there is no need to worry"?',
       ],
       a: 3,
-      ex: '주어진 문장의 though 는 기원을 알 수 없다는 앞 내용(②·③)과 대조되고, ④의 Some say … others … 가 그 ideas and guesses 의 예이므로 ③에 들어가야 한다.',
+      ex: '주어진 문장의 though 는 기원을 알기 어렵다는 앞 내용과 대조되고, 바로 뒤의 Some people, for example … 이 그 ideas and guesses 의 예이므로 ③에 들어가야 한다.',
       dx: '①② 자리는 기원을 알기 어려운 이유가 다 나오기 전이고, ④ 이후는 추측의 예가 이미 나온 뒤라 소개 문장이 늦다.',
     },
     summary: {
@@ -612,7 +612,7 @@ export const VARIANTS = {
     writing: [
       { t: 'word_order', ko: '그것들의 정확한 기원을 추적하는 것은 거의 불가능하다.', ans: 'It is next to impossible to trace their exact origins.', ex: '가주어 It + 진주어 to부정사 구문이며, next to impossible 은 "거의 불가능한"이다.' },
       { t: 'conditioned_write', ko: '너는 이 모든 관용구가 어떻게 생겨났는지 궁금할지도 모른다.', cond: ['간접의문문을 쓸 것', 'come into being 을 쓸 것'], words: 10, ans: 'You may wonder how all these idioms came into being.', ex: 'wonder 의 목적어로 간접의문문 how + 주어 + 동사를 쓴다. come into being 은 "생겨나다"이다.' },
-      { t: 'fill_blank', ko: '그 관용구가 어떻게 그런 뜻을 갖게 되었는지 알아내 보는 게 어때?', ctx: 'Why don\'t you try to ______ ______ how the idiom came to have that meaning?', ans: 'figure out', ex: 'figure out 은 "알아내다, 이해하다"이며 Why don\'t you ~? 는 제안의 표현이다.' },
+      { t: 'fill_blank', ko: '스웨덴 관용구 "얼음 위에 소가 없다"가 어떻게 "걱정할 필요가 없다"는 뜻을 갖게 되었는지 알아내 보아라.', ctx: 'Try to figure out how the Swedish idiom "there is no cow on the ice" came ______ ______ "there is no need to worry."', ans: 'to mean', ex: 'come to V 는 "~하게 되다"이므로 "~을 뜻하게 되었다"는 came to mean 이다.' },
       { t: 'translate_ko', en: 'Why don\'t you try to figure out how the Swedish idiom "there is no cow on the ice" came to mean "there is no need to worry"?', ans: '스웨덴 관용구 "얼음 위에 소가 없다"가 어떻게 "걱정할 필요가 없다"는 뜻을 갖게 되었는지 알아내 보는 게 어때?', ex: 'Why don\'t you ~? 는 "~하는 게 어때?", come to V 는 "~하게 되다"이다.' },
       { t: 'summary_word', sum: 'In Swedish, "there is no __(A)__ on the ice" means "there is no __(B)__ to worry."', a: 'cow', b: 'need', ex: '스웨덴 관용구 "there is no cow on the ice" 는 "there is no need to worry" 라는 뜻이다.' },
       { t: 'topic_write', ko: '관용구의 정확한 기원은 추적하기가 거의 불가능하다.', cond: ['가주어 it 을 쓸 것', 'next to impossible 을 쓸 것'], ans: 'It is next to impossible to trace the exact origins of idioms.', ex: '가주어 It 과 진주어 to trace ~ 를 쓴다.' },
